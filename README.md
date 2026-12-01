@@ -22,7 +22,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Josie 1.0.0 is out.** Download the Mac app from [Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases/tag/v1.0.0) or the [website](https://goekdeniz-guelmez.github.io/JOSIE/). The iPhone and iPad app, with the Apple Watch app included, is on its way to the App Store.
+> **Josie 1.0.0 is out.** Download the Mac app from [Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases/tag/v1.0.0) or the [website](https://goekdeniz-guelmez.github.io/JOSIE/). The iPhone and iPad app, with the Apple Watch app included, is waiting for App Store review; try it now in the [public TestFlight beta](https://testflight.apple.com/join/uMbyh8SU).
 
 ---
 
@@ -339,7 +339,7 @@ Real captures are unretouched screenshots of the current app from the main branc
 
 ## FAQ
 
-**Can I download it?** Yes. The Mac DMG (Apple Silicon, macOS 14 or later) is on [GitHub Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases). The iPhone and iPad app is on its way to the App Store.
+**Can I download it?** Yes. The Mac DMG (Apple Silicon, macOS 14 or later) is on [GitHub Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases). The iPhone and iPad app is in App Store review; until then, join the [public TestFlight beta](https://testflight.apple.com/join/uMbyh8SU).
 
 **Is it free?** Yes.
 
