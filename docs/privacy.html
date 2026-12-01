@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Josie · Privacy Policy</title>
+    <meta name="description" content="How the Josie app for Mac, iPhone, iPad and Apple Watch handles your data.">
+    <meta name="theme-color" content="#0c1424">
+    <link rel="icon" href="logo.png">
+    <style>
+      :root { color-scheme: dark; --text: #fff; --muted: rgb(255 255 255 / .72); --accent: #ffc4b5; --line: rgb(255 255 255 / .1); }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: linear-gradient(180deg, #0c1424, #17233d 60%, #2a2440); color: var(--text); min-height: 100vh;
+             font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Helvetica Neue", Arial, sans-serif; }
+      main { max-width: 760px; margin: 0 auto; padding: clamp(32px, 6vw, 72px) clamp(18px, 4vw, 24px) 80px; }
+      header { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; }
+      header img { width: 36px; height: 36px; border-radius: 50%; }
+      header a { color: var(--text); text-decoration: none; font-weight: 600; }
+      h1 { font-size: clamp(34px, 6vw, 48px); line-height: 1.1; margin: 0 0 8px; letter-spacing: -.02em; }
+      h2 { font-size: 22px; margin: 40px 0 8px; }
+      p, li { color: var(--muted); }
+      ul { padding-left: 22px; }
+      strong { color: var(--text); font-weight: 600; }
+      a { color: var(--accent); }
+      .updated { color: var(--muted); font-size: 15px; margin-bottom: 32px; }
+      footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header><img src="logo.png" alt=""><a href="./">Josie</a></header>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Applies to Josie 1.0.0 for Mac, iPhone, iPad and Apple Watch. Last updated 1 December 2026.</p>
+
+      <p>Josie is made by Gökdeniz Gülmez, an independent developer. Josie has no accounts, no ads, no analytics and no tracking. The developer runs no server for Josie and receives none of your data.</p>
+
+      <h2>What stays on your device</h2>
+      <p>Your conversations, voice recordings made during calls, memories, documents in the Library, settings and personas are stored on your own devices. On the Mac, speech recognition, the voice and, by default, the language model (through Ollama) run on the Mac itself. You can delete conversations, memories and documents in the app. Deleting the app from an iPhone or iPad removes its data; on the Mac, delete the Josie folder in ~/Library/Application Support as well.</p>
+
+      <h2>When data leaves your device</h2>
+      <p>Only when you choose a service that runs somewhere else:</p>
+      <ul>
+        <li><strong>AI services you pick.</strong> If you choose an online provider, such as OpenAI (GPT-Live or chat), Anthropic, or another OpenAI-compatible server, Josie sends that service what it needs to answer: your voice during a call, your messages, attachments you add, and the results of tools you asked Josie to use. Josie asks for your permission before the first time it sends anything to a new service, and you can withdraw it in Settings → Privacy → AI services. That service handles the data under its own privacy policy, using the API key you entered.</li>
+        <li><strong>Your own Mac.</strong> An iPhone, iPad or Apple Watch connected to Josie on your Mac sends calls and messages to that Mac over your local network or your own Tailscale network.</li>
+        <li><strong>Web search and weather.</strong> When you ask Josie to search the web or check the weather, the search words go to DuckDuckGo, and the place name or location to Open-Meteo.</li>
+        <li><strong>Model downloads.</strong> Speech and language models download from Hugging Face and similar hosts. These requests contain no personal data beyond what any download does (such as your IP address).</li>
+      </ul>
+
+      <h2>Information from your apps</h2>
+      <p>With your permission, Josie can use Calendar, Reminders, Contacts, Photos, Music, Health (read only), Home, and your location. It reads them only when you ask for something that needs them. The answer may be sent to the AI service you chose so it can reply to you; it is never sold, shared for advertising or used to identify you.</p>
+
+      <h2>Optional features</h2>
+      <ul>
+        <li><strong>Call recording for dataset export</strong> is off by default. When on, recordings stay on your Mac until you export or delete them.</li>
+        <li><strong>The local API server</strong> on the Mac is off by default and only answers on your network when you allow it, with an API key.</li>
+      </ul>
+
+      <h2>Children</h2>
+      <p>Josie is not directed at children under 13 and collects no information about them.</p>
+
+      <h2>Changes</h2>
+      <p>If this policy changes, the new version will be published on this page with a new date.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about privacy: <a href="mailto:goekdenizguelmez.ml@gmail.com?subject=Josie%20privacy">goekdenizguelmez.ml@gmail.com</a></p>
+
+      <footer><a href="./">← Back to Josie</a></footer>
+    </main>
+  </body>
+</html>

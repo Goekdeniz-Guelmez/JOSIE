@@ -3,8 +3,8 @@
   'use strict';
 
   var RELEASE_AT = Date.parse('2026-12-01T00:00:00+01:00');   // launch: midnight Central European Time
-  var RELEASES_URL = 'https://github.com/Goekdeniz-Guelmez/JOSIE-Voice/releases';
-  var RELEASES_API = 'https://api.github.com/repos/Goekdeniz-Guelmez/JOSIE-Voice/releases?per_page=100';
+  var RELEASES_URL = 'https://github.com/Goekdeniz-Guelmez/JOSIE/releases';   // the repository's current name: the API answers with it
+  var RELEASES_API = 'https://api.github.com/repos/Goekdeniz-Guelmez/JOSIE/releases?per_page=100';
   var TWEET_WIDGET = 'https://platform.x.com/widgets.js';
   // Scroll position (0..1) → hour of a midsummer day for the sky; labels feed the "Scroll the day" pill.
   var DAY = [[0, 'Morning', 8.5], [0.12, 'Midday', 13], [0.3, 'Golden hour', 19.6], [0.42, 'Sunset', 21.4], [0.55, 'Blue hour', 22.3], [0.7, 'Night', 23.4], [1, 'Night', 24.5]];
@@ -215,7 +215,7 @@
     var s = secondsLeft();
     var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
     if (units.days) { units.days.textContent = pad(d); units.hours.textContent = pad(h); units.minutes.textContent = pad(m); units.seconds.textContent = pad(sec); }
-    if (shortCountdown) shortCountdown.textContent = s ? 'Dec 1 · ' + d + 'd ' + pad(h) + 'h ' + pad(m) + 'm ' + pad(sec) + 's' : 'Out now';
+    if (shortCountdown) shortCountdown.textContent = s ? 'Dec 1 · ' + d + 'd ' + pad(h) + 'h ' + pad(m) + 'm ' + pad(sec) + 's' : 'v1.0.0 · Out now';
   }
   tick();
   setInterval(tick, 1000);
