@@ -22,7 +22,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Josie launches on 1 December 2026** (midnight, Central European Time). The [website](https://goekdeniz-guelmez.github.io/JOSIE/) counts down to it. Until then there is no installer here or in [Releases](https://github.com/Goekdeniz-Guelmez/JOSIE-Voice/releases); the 1.0.0 release notes describe what's coming.
+> **Josie 1.0.0 is out.** Download the Mac app from [Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases/tag/v1.0.0) or the [website](https://goekdeniz-guelmez.github.io/JOSIE/). The iPhone and iPad app, with the Apple Watch app included, is on its way to the App Store.
 
 ---
 
@@ -339,7 +339,7 @@ Real captures are unretouched screenshots of the current app from the main branc
 
 ## FAQ
 
-**Can I download it?** Not yet. The first public Mac DMG arrives on **1 December 2026** on [GitHub Releases](https://github.com/Goekdeniz-Guelmez/JOSIE-Voice/releases). Watch the repository to hear the moment it ships.
+**Can I download it?** Yes. The Mac DMG (Apple Silicon, macOS 14 or later) is on [GitHub Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases). The iPhone and iPad app is on its way to the App Store.
 
 **Is it free?** Yes.
 
@@ -384,8 +384,9 @@ This repository hosts the Josie website and visuals. The site lives in [`docs/`]
 | [`docs/site.js`](docs/site.js) | Interactions: the live app in the hero, tabs, the feature filter, the release pop-up and countdown, and the download lookup after launch. |
 | [`docs/sky.js`](docs/sky.js) | The app's Metal sky shader and time-of-day model, ported to WebGL. Scrolling moves the sky from morning to night. |
 | [`docs/orb.js`](docs/orb.js) | The app's liquid orb shader and palettes, ported to WebGL. |
+| [`docs/privacy.html`](docs/privacy.html) | The app's privacy policy (linked from App Store Connect and the site footer). |
 
-App downloads will be published in [GitHub Releases](https://github.com/Goekdeniz-Guelmez/JOSIE-Voice/releases), starting with the first DMG on 1 December 2026; the app's source code is private.
+Mac downloads are published in [GitHub Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases), starting with 1.0.0 on 1 December 2026; the app's source code is private. [Privacy policy](https://goekdeniz-guelmez.github.io/JOSIE/privacy.html).
 
 Built with MLX Swift, Qwen3-ASR, Qwen3-TTS, Parakeet, Kokoro, Silero VAD, Smart Turn v3 and WeSpeaker. Thanks to Neywa Labs and Lucas Newman. Ollama is a separate app by its own developers.
 
