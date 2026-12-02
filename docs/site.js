@@ -5,6 +5,8 @@
   var RELEASE_AT = Date.parse('2026-12-01T00:00:00+01:00');   // launch: midnight Central European Time
   var RELEASES_URL = 'https://github.com/Goekdeniz-Guelmez/JOSIE/releases';   // the repository's current name: the API answers with it
   var RELEASES_API = 'https://api.github.com/repos/Goekdeniz-Guelmez/JOSIE/releases?per_page=100';
+  var REPO_API = 'https://api.github.com/repos/Goekdeniz-Guelmez/JOSIE';
+  var GITHUB_CACHE_MS = 10 * 60 * 1000;
   var TWEET_WIDGET = 'https://platform.x.com/widgets.js';
   // Scroll position (0..1) → hour of a midsummer day for the sky; labels feed the "Scroll the day" pill.
   var DAY = [[0, 'Morning', 8.5], [0.12, 'Midday', 13], [0.3, 'Golden hour', 19.6], [0.42, 'Sunset', 21.4], [0.55, 'Blue hour', 22.3], [0.7, 'Night', 23.4], [1, 'Night', 24.5]];
@@ -231,6 +233,29 @@
     }
     toast.hidden = false;
   }
+  // GitHub's public API: 60 unauthenticated calls an hour per visitor, so each answer is cached for ten minutes.
+  function github(url) {
+    var key = 'gh:' + url;
+    try {
+      var hit = JSON.parse(sessionStorage.getItem(key));
+      if (hit && Date.now() - hit.t < GITHUB_CACHE_MS) return Promise.resolve(hit.v);
+    } catch (e) { /* no storage: just fetch */ }
+    var controller = new AbortController(), timeout = setTimeout(function () { controller.abort(); }, 10000);
+    return fetch(url, { headers: { Accept: 'application/vnd.github+json' }, signal: controller.signal })
+      .then(function (res) { if (!res.ok) throw new Error('GitHub ' + res.status); return res.json(); })
+      .then(function (v) { try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), v: v })); } catch (e) { /* full or blocked */ } return v; })
+      .finally(function () { clearTimeout(timeout); });
+  }
+  function publishedReleases(list) {
+    return list.filter(function (r) { return !r.draft && r.published_at; })
+      .sort(function (a, b) { return Date.parse(b.published_at) - Date.parse(a.published_at); });
+  }
+  function macDmgs(release) {
+    return (release.assets || []).filter(function (a) {
+      return /\.dmg$/i.test(a.name) && !/(?:x64|x86|intel|amd64)/i.test(a.name) && String(a.browser_download_url).indexOf(RELEASES_URL + '/download/') === 0;
+    });
+  }
+
   // After launch: resolve the newest Apple Silicon DMG on click, so a new release needs no site update.
   var busy = false;
   async function downloadLatest(buttons) {
@@ -238,17 +263,10 @@
     busy = true;
     buttons.forEach(function (b) { b.setAttribute('aria-busy', 'true'); });
     announce('Finding the latest Mac download…');
-    var controller = new AbortController(), timeout = setTimeout(function () { controller.abort(); }, 10000);
     try {
-      var res = await fetch(RELEASES_API, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store', signal: controller.signal });
-      if (!res.ok) throw new Error('lookup failed');
-      var releases = (await res.json()).filter(function (r) { return !r.draft && r.published_at; })
-        .sort(function (a, b) { return Date.parse(b.published_at) - Date.parse(a.published_at); });
-      var asset;
+      var releases = publishedReleases(await github(RELEASES_API)), asset;
       for (var i = 0; i < releases.length && !asset; i++) {
-        var dmgs = (releases[i].assets || []).filter(function (a) {
-          return /\.dmg$/i.test(a.name) && !/(?:x64|x86|intel|amd64)/i.test(a.name) && String(a.browser_download_url).indexOf(RELEASES_URL + '/download/') === 0;
-        });
+        var dmgs = macDmgs(releases[i]);
         asset = dmgs.filter(function (a) { return /arm64|aarch64|universal|apple.?silicon/i.test(a.name); })[0] || dmgs[0];
       }
       if (!asset) { announce('No Mac DMG is published yet. ', true); return; }
@@ -257,11 +275,35 @@
     } catch (err) {
       announce('Couldn’t reach the download right now. ', true);
     } finally {
-      clearTimeout(timeout);
       busy = false;
       buttons.forEach(function (b) { b.removeAttribute('aria-busy'); });
     }
   }
+
+  // Live counts from GitHub: stars on the repository and every download of a Mac DMG across releases.
+  // Each number shows only once GitHub has answered; the Star link works without it.
+  var compact = new Intl.NumberFormat(undefined, { notation: 'compact', maximumFractionDigits: 1 });
+  function showStat(name, n) {
+    $$('[data-stat="' + name + '"]').forEach(function (el) {
+      el.textContent = compact.format(n);
+      el.hidden = false;
+      var item = el.closest('[data-stat-item]');
+      if (item) item.hidden = false;
+    });
+  }
+  if ($('[data-stat]')) {
+    github(REPO_API).then(function (repo) {
+      showStat('stars', repo.stargazers_count);
+      $$('[data-star]').forEach(function (a) { a.setAttribute('aria-label', 'Star JOSIE on GitHub, ' + repo.stargazers_count + ' stars'); });
+    }).catch(function () {});
+    github(RELEASES_API).then(function (list) {
+      var total = publishedReleases(list).reduce(function (sum, r) {
+        return sum + macDmgs(r).reduce(function (n, a) { return n + (a.download_count || 0); }, 0);
+      }, 0);
+      if (total > 0) showStat('downloads', total);
+    }).catch(function () {});
+  }
+
   var downloadButtons = $$('[data-download]');
   downloadButtons.forEach(function (b) {
     b.addEventListener('click', function (e) {

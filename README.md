@@ -21,6 +21,12 @@
   Free · Apple Silicon (M1 or newer) · macOS 14 Sonoma or newer · No account
 </p>
 
+<p align="center">
+  <a href="https://github.com/Goekdeniz-Guelmez/JOSIE/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Goekdeniz-Guelmez/JOSIE?label=release&color=f59a82"></a>
+  <a href="https://github.com/Goekdeniz-Guelmez/JOSIE/releases"><img alt="Mac downloads" src="https://img.shields.io/github/downloads/Goekdeniz-Guelmez/JOSIE/total?label=downloads&color=f59a82"></a>
+  <a href="https://github.com/Goekdeniz-Guelmez/JOSIE/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Goekdeniz-Guelmez/JOSIE?style=flat&color=f59a82"></a>
+</p>
+
 > [!IMPORTANT]
 > **Josie 1.0.0 is out.** Download the Mac app from [Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases/tag/v1.0.0) or the [website](https://goekdeniz-guelmez.github.io/JOSIE/). The iPhone and iPad app, with the Apple Watch app included, is waiting for App Store review; try it now in the [public TestFlight beta](https://testflight.apple.com/join/uMbyh8SU).
 
