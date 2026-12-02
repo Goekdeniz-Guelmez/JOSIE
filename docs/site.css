@@ -18,9 +18,9 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 96px; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 96px; background: #4277ae; }
 body {
-  margin: 0; min-height: 100vh; background: #0b101d; color: var(--text);
+  margin: 0; min-height: 100vh; background: transparent; color: var(--text);
   font: 400 16px/1.5 var(--font); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
 }
@@ -42,7 +42,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .i--check { stroke: var(--green); stroke-width: 2.8; }
 
 /* ---------- sky: the app's shader behind everything (sky.js) ---------- */
-.sky { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, #2a4c86, #5a86bd 55%, #b3cbe2); }
+.sky { position: fixed; inset: -120px 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, #2a4c86, #5a86bd 55%, #b3cbe2); }
 .sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sky__scrim { position: absolute; inset: 0; background: rgb(6 10 24 / var(--scrim, 0)); }
 
@@ -78,6 +78,8 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 @media (hover: hover) { .btn--primary:hover { transform: scale(1.04); box-shadow: 0 16px 40px -10px rgb(10 20 60 / .55); } }
 .btn--primary:active { transform: scale(.96); }
 .btn--glass { color: #fff; background: rgb(24 48 92 / .28); text-shadow: 0 1px 8px rgb(10 20 50 / .35); }
+.btn--text { color: #fff; padding-inline: 14px; text-shadow: 0 1px 10px rgb(10 20 50 / .35); }
+.btn--text:hover { text-decoration: underline; text-underline-offset: 4px; }
 .btn--lg { min-height: 56px; padding: 0 28px; font-size: 16px; }
 .btn--sm { min-height: 44px; padding: 0 20px; font-size: 14px; }
 .btn[aria-busy="true"] { opacity: .65; cursor: progress; }
@@ -123,7 +125,7 @@ main, .foot { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: a
 /* ---------- hero ---------- */
 .hero { padding-top: clamp(64px, 9vw, 88px); }
 .hero__copy { max-width: 980px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px; }
-.hero__copy .lede { margin: 0; max-width: 34em; font-size: 19px; color: rgb(255 255 255 / .94); text-shadow: 0 1px 16px rgb(10 20 50 / .3); }
+.hero__copy .lede { margin: 0; max-width: 34em; font-size: 19px; text-wrap: balance; color: rgb(255 255 255 / .94); text-shadow: 0 1px 16px rgb(10 20 50 / .3); }
 .hero__copy .btns { justify-content: center; }
 .hero__meta { font-size: 13px; color: rgb(255 255 255 / .88); }
 .hero__below { max-width: 1080px; margin: 0 auto; padding: 22px 6px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; color: rgb(255 255 255 / .9); }
@@ -406,7 +408,9 @@ td.tag--tools, td.tag--rag, td.tag--voice { background: none; font-weight: 600; 
   .controls { gap: 4px; }
   .control { width: 58px; }
   .control:nth-child(4) { display: none; }
-  .hero__copy .btns { flex-direction: column; align-self: stretch; }
+  .hero__copy .btns { flex-direction: column; align-items: center; gap: 4px; }
+  .hero__copy .btn--primary { min-width: 240px; }
+  .hero__copy .lede { font-size: 17px; }
   .flow { gap: 8px 26px; }
   .flow__step { width: calc(50% - 13px); }
   .flow__step:nth-child(2n)::after { content: none; }

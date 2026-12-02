@@ -40,7 +40,7 @@
   var heroOrb = (orbs.filter(function (o) { return o.name === 'hero'; })[0] || {}).orb;
 
   // ---------- sky (sky.js), driven by the scroll ----------
-  var skyEl = $('.sky'), scrimEl = $('.sky__scrim', skyEl);
+  var skyEl = $('.sky'), scrimEl = $('.sky__scrim', skyEl), themeColor = $('meta[name="theme-color"]');
   var sky = window.JosieSky && window.JosieSky.create($('canvas', skyEl), { hour: DAY[0][2] });
   var pill = $('[data-sky-pill]'), pillButtons = [];
   function progress() {
@@ -68,9 +68,12 @@
     skyQueued = false;
     var p = progress(), hour = hourAt(p);
     if (sky) sky.setHour(hour);
-    else if (window.JosieSky) {
+    if (window.JosieSky) {
       var c = window.JosieSky.stateAt(hour).palette, css = window.JosieSky.css;
-      skyEl.style.background = 'linear-gradient(180deg, ' + css(c.zenith) + ', ' + css(c.mid) + ' 55%, ' + css(c.horizon) + ')';
+      if (!sky) skyEl.style.background = 'linear-gradient(180deg, ' + css(c.zenith) + ', ' + css(c.mid) + ' 55%, ' + css(c.horizon) + ')';
+      // The page behind the sky, and Safari's bar tint, follow the sky's current colour.
+      root.style.backgroundColor = css(c.mid);
+      if (themeColor) themeColor.content = css(c.zenith);
     }
     // A light scrim keeps white text readable over the bright midday sky; it fades out again at night.
     scrimEl.style.setProperty('--scrim', (Math.min(0.42, p * 3.2) * (1 - 0.6 * smooth(0.55, 0.9, p))).toFixed(3));
