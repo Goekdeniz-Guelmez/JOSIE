@@ -7,7 +7,7 @@
     <meta name="description" content="Meet JOSIE. A personal voice and chat assistant for your Mac. Natural conversation, real actions, and on-device voice. Free for Apple Silicon.">
     <meta name="theme-color" content="#4277ae">
     <link rel="icon" href="logo.png">
-    <link rel="stylesheet" href="site.css?v=3">
+    <link rel="stylesheet" href="site.css?v=4">
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -41,13 +41,11 @@
 
       <div class="app reveal" data-app data-mode="voice">
         <div class="app__bar">
-          <span class="app__lights" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="app__live glass" data-live hidden><span class="dot dot--red"></span>Live</span>
           <div class="segmented glass" role="tablist" aria-label="Mode">
             <button type="button" role="tab" aria-selected="false" data-mode-tab="chat"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat</button>
             <button type="button" role="tab" aria-selected="true" data-mode-tab="voice"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>Voice</button>
           </div>
-          <span class="app__avatar" aria-hidden="true">AM</span>
         </div>
         <div class="app__stage">
           <div class="orb" data-orb="hero"><canvas aria-hidden="true"></canvas><img src="logo.png" alt="The JOSIE orb" width="512" height="512"></div>
@@ -83,10 +81,10 @@
       </div>
 
       <ul class="proof">
-        <li class="card"><b>On-device</b><span>Hearing, voice ID and speech run on your Mac.</span></li>
-        <li class="card"><b>14 · 10 · 8</b><span>Voice, recognition and full-duplex engines.</span></li>
-        <li class="card"><b>No account</b><span>Download it, open it, talk.</span></li>
-        <li class="card"><b>Free</b><span>For every Apple Silicon Mac.</span></li>
+        <li class=""><b>On-device</b><span>Hearing, voice ID and speech run on your Mac.</span></li>
+        <li class=""><b>14 · 10 · 8</b><span>Voice, recognition and full-duplex engines.</span></li>
+        <li class=""><b>No account</b><span>Download it, open it, talk.</span></li>
+        <li class=""><b>Free</b><span>For every Apple Silicon Mac.</span></li>
       </ul>
     </section>
     <section class="sec" id="actions" aria-labelledby="actions-title">
@@ -109,7 +107,7 @@
             <span><span class="act__app">Messages</span><span class="act__q">“Text Alex that I’m running ten minutes late.”</span></span>
           </button>
         </div>
-        <div class="acts__view card">
+        <div class="acts__view">
           <div role="tabpanel" id="act-reminders" aria-labelledby="act-tab-reminders" class="act-panel">
             <p class="bubble bubble--you">Remind me to bring a jacket at 7:30.</p>
             <div class="bubble bubble--josie"><span class="tool"><svg viewBox="0 0 24 24" class="i i--check" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg>add reminder <span>186 ms</span></span><p>Added. I’ll remind you at 7:30.</p></div>
@@ -140,7 +138,7 @@
       </ul>
     </section>
     <section class="sec" id="demo" aria-labelledby="demo-title">
-      <div class="demo card reveal">
+      <div class="demo reveal">
         <div class="demo__copy">
           <p class="eyebrow">The real thing</p>
           <h2 id="demo-title" class="h2 h2--sm">Six minutes.<br>One call. No cuts.</h2>
@@ -164,26 +162,26 @@
       <p class="eyebrow reveal">Features</p>
       <h2 id="features-title" class="h2 reveal">Small presence.<br><span>A lot going on.</span></h2>
       <div class="bento">
-        <article class="card tile tile--wide reveal">
+        <article class="tile tile--wide reveal">
           <h3>Interrupt it like a person.</h3>
           <p>It knows when you have finished talking, and it stops the moment you start again. Echo cancellation keeps its own voice out of your turn.</p>
           <div class="lanes" aria-hidden="true"><span>JOSIE</span><i class="lane lane--josie"></i><span>You</span><i class="lane lane--you"></i></div>
         </article>
-        <article class="card tile reveal">
+        <article class="tile reveal">
           <h3>Knows your voice.</h3>
           <p>Three short phrases, and it can tell you apart from everyone else in the room.</p>
           <div class="phrases" aria-hidden="true"><span class="ok">Phrase 1 ✓</span><span class="ok">Phrase 2 ✓</span><span>Phrase 3</span></div>
         </article>
-        <article class="card tile reveal">
+        <article class="tile reveal">
           <h3>Private by design.</h3>
           <p>Your voice never leaves the Mac. Run the language model locally, or bring the provider you trust.</p>
           <ul class="where"><li>Hearing <span class="local">On your Mac</span></li><li>Voice ID <span class="local">On your Mac</span></li><li>Language model <span class="choice">Your choice</span></li></ul>
         </article>
-        <article class="card tile tile--wide tile--split reveal">
+        <article class="tile tile--wide tile--split reveal">
           <div><h3>Pick a voice. Or describe one.</h3><p>Choose a preset, clone a voice from a short recording, or describe a new one in words. Swap the ears and the voice engine whenever you like.</p></div>
           <ul class="counts"><li><b>14</b>speech engines</li><li><b>10</b>recognition engines</li><li><b>8</b>full-duplex engines</li></ul>
         </article>
-        <article class="card tile tile--watch reveal">
+        <article class="tile tile--watch reveal">
           <h3>On your wrist, too.</h3>
           <p>Start, end and mute a call from Apple Watch, or talk to your server straight from its microphone.</p>
           <div class="watch-slot"><div class="watch" style="--w: 150px" role="img" aria-label="JOSIE on Apple Watch, ready to talk directly to your server (real capture)"><span class="watch__band watch__band--top"></span><span class="watch__band watch__band--bottom"></span><span class="watch__crown"></span><span class="watch__button"></span><span class="watch__case"><img src="images/watch-direct.webp" width="416" height="496" alt="" loading="lazy"></span></div></div>
@@ -233,7 +231,7 @@
               <span><b>Duplex</b><small>Trelis · duplex-1 200M</small></span><span class="tag tag--voice">Voice only</span>
             </button>
             </div>
-            <div class="engines__view card">
+            <div class="engines__view">
               <article role="tabpanel" id="engine-cascaded-pipeline" aria-labelledby="engine-cascaded-pipeline-tab" class="engine">
             <header><div><p class="engine__kind">Cascaded · the default · JOSIE · Your choice</p><h3>Cascaded pipeline</h3></div><a class="link" href="diagrams/02-mac-voice-pipeline.png" target="_blank" rel="noopener">Pipeline diagram ↗</a></header>
             <p class="engine__summary">Specialist models in a chain, each one swappable. The most control: any language model, every tool, any voice.</p>
@@ -309,7 +307,7 @@
           </div>
         </div>
         <div role="tabpanel" id="view-compare" aria-labelledby="view-compare-tab">
-          <div class="table card">
+          <div class="table">
             <table>
               <caption class="sr-only">All ten call engines compared</caption>
               <thead><tr><th scope="col">Engine</th><th scope="col">Size</th><th scope="col">Core</th><th scope="col">Step</th><th scope="col">Remembers</th><th scope="col">Tools in JOSIE</th></tr></thead>
@@ -323,7 +321,7 @@
     <section class="sec" id="yours" aria-labelledby="yours-title">
       <p class="eyebrow reveal">Make it yours</p>
       <h2 id="yours-title" class="h2 reveal">Your models. Your tools.<br><span>Your rules.</span></h2>
-      <div class="yours card reveal" data-tabs>
+      <div class="yours reveal" data-tabs>
         <div role="tablist" aria-label="Customization" class="yours__tabs"><button type="button" role="tab" id="yours-models-tab" aria-controls="yours-models" aria-selected="true">Models</button><button type="button" role="tab" id="yours-tools-mcp-tab" aria-controls="yours-tools-mcp" aria-selected="false">Tools &amp; MCP</button><button type="button" role="tab" id="yours-memory-tab" aria-controls="yours-memory" aria-selected="false">Memory</button><button type="button" role="tab" id="yours-agents-tab" aria-controls="yours-agents" aria-selected="false">Agents</button><button type="button" role="tab" id="yours-skills-tab" aria-controls="yours-skills" aria-selected="false">Skills</button><button type="button" role="tab" id="yours-beyond-the-app-tab" aria-controls="yours-beyond-the-app" aria-selected="false">Beyond the app</button></div>
         <div role="tabpanel" id="yours-models" aria-labelledby="yours-models-tab" class="yours__panel">
             <div><h3>A mind of your choosing.</h3><p>Keep the language model on your Mac with Ollama, connect Claude or an OpenAI-compatible service, or choose Apple Intelligence. Set Full or Light prompts for Voice and Chat, and pick how calls run.</p><ul class="tags"><li>Local or cloud</li><li>Call engines</li><li>Speech engines</li></ul><p class="note">Tools need a tool-calling model.</p></div>
@@ -358,7 +356,7 @@
     </section>
     <section class="sec" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title" class="h2 reveal">Questions, answered.</h2>
-      <div class="faq reveal"><details class="card"><summary>Is it free?<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Yes.</p></details><details class="card"><summary>Does my voice go to the cloud?<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. Hearing, voice recognition and speech run on your Mac, and by default the language model does too. Switch to an online model and your text goes to that service.</p></details><details class="card"><summary>Do I need an account?<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>No.</p></details><details class="card"><summary>Does it work on Intel Macs?<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. Apple Silicon (M1 or later) only.</p></details><details class="card"><summary>Is there an iPhone or iPad version?<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Yes. JOSIE 1.0.0 for iPhone and iPad, with the Apple Watch app included, is waiting for App Store review. You can try it today in the <a class="link" href="https://testflight.apple.com/join/uMbyh8SU" target="_blank" rel="noopener">public TestFlight beta ↗</a>. Calls use OpenAI GPT-Live, your own server, or JOSIE on your Mac over your network or Tailscale.</p></details><details class="card"><summary>Does it work with Apple Watch?<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Yes, watchOS 10 or later. It controls the iPhone call or runs its own with the Watch’s microphone.</p></details><details class="card"><summary>Can I use Claude?<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Yes. Choose Anthropic in Settings and add your API key. Your text then goes to Anthropic.</p></details><details class="card"><summary>How much space does it need?<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>About 5 GB of voice models plus about 1 GB for the language model at the default sizes.</p></details><details class="card"><summary>Can it listen for its name?<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Yes, on the Mac. Turn on wake words in Settings → Conversation. With no call running, JOSIE answers when a sentence starts or ends with one of your wake words.</p></details><details class="card"><summary>Do the voice models stay in memory?<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Only while you need them. After 5 to 240 minutes without a call (15 by default), JOSIE unloads them; the next call loads them again.</p></details><details class="card"><summary>It says “Ollama isn’t running”<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Open Ollama from Applications, then click Recheck in JOSIE’s setup.</p></details><details class="card"><summary>JOSIE can’t hear me<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Open System Settings → Privacy &amp; Security → Microphone and turn on Josie.</p></details><details class="card"><summary>How do I uninstall it?<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Drag Josie to the Trash. To remove its data and models too, delete the Josie folder in ~/Library/Application Support.</p></details></div>
+      <div class="faq reveal"><details class=""><summary>Is it free?<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Yes.</p></details><details class=""><summary>Does my voice go to the cloud?<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. Hearing, voice recognition and speech run on your Mac, and by default the language model does too. Switch to an online model and your text goes to that service.</p></details><details class=""><summary>Do I need an account?<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>No.</p></details><details class=""><summary>Does it work on Intel Macs?<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. Apple Silicon (M1 or later) only.</p></details><details class=""><summary>Is there an iPhone or iPad version?<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Yes. JOSIE 1.0.0 for iPhone and iPad, with the Apple Watch app included, is waiting for App Store review. You can try it today in the <a class="link" href="https://testflight.apple.com/join/uMbyh8SU" target="_blank" rel="noopener">public TestFlight beta ↗</a>. Calls use OpenAI GPT-Live, your own server, or JOSIE on your Mac over your network or Tailscale.</p></details><details class=""><summary>Does it work with Apple Watch?<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Yes, watchOS 10 or later. It controls the iPhone call or runs its own with the Watch’s microphone.</p></details><details class=""><summary>Can I use Claude?<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Yes. Choose Anthropic in Settings and add your API key. Your text then goes to Anthropic.</p></details><details class=""><summary>How much space does it need?<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>About 5 GB of voice models plus about 1 GB for the language model at the default sizes.</p></details><details class=""><summary>Can it listen for its name?<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Yes, on the Mac. Turn on wake words in Settings → Conversation. With no call running, JOSIE answers when a sentence starts or ends with one of your wake words.</p></details><details class=""><summary>Do the voice models stay in memory?<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Only while you need them. After 5 to 240 minutes without a call (15 by default), JOSIE unloads them; the next call loads them again.</p></details><details class=""><summary>It says “Ollama isn’t running”<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Open Ollama from Applications, then click Recheck in JOSIE’s setup.</p></details><details class=""><summary>JOSIE can’t hear me<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Open System Settings → Privacy &amp; Security → Microphone and turn on Josie.</p></details><details class=""><summary>How do I uninstall it?<svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Drag Josie to the Trash. To remove its data and models too, delete the Josie folder in ~/Library/Application Support.</p></details></div>
     </section>
     <section class="cta" aria-labelledby="cta-title">
       <div class="orb orb--cta reveal" data-orb><canvas aria-hidden="true"></canvas><img src="logo.png" alt="" width="512" height="512"></div>
@@ -369,7 +367,7 @@
       <p class="note reveal">iPhone, iPad &amp; Apple Watch: <a class="link" href="https://testflight.apple.com/join/uMbyh8SU" target="_blank" rel="noopener">join the public beta on TestFlight ↗</a></p>
     </section>
 
-    <aside class="family card" aria-label="Also by the author">
+    <aside class="family" aria-label="Also by the author">
       <p><b>A separate project: the JOSIE model family.</b> Custom fine-tuned language models by the same author, trained on Apple Silicon. Not required for the app, which works with whatever model you choose.</p>
       <a class="btn btn--glass glass press" href="https://goekdeniz-guelmez.github.io/JOSIE-Model-Family/" target="_blank" rel="noopener">Meet the models ↗</a>
     </aside>
