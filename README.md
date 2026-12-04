@@ -28,7 +28,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Josie 1.0.0 is out.** Download the Mac app from [Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases/tag/v1.0.0) or the [website](https://goekdeniz-guelmez.github.io/JOSIE/). The iPhone and iPad app, with the Apple Watch app included, is waiting for App Store review; try it now in the [public TestFlight beta](https://testflight.apple.com/join/uMbyh8SU).
+> **Josie 1.0.1 is out**, with Haru 122B-A10B Preview, an editable Haru character card and the Samantha persona. Download the Mac app from [Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases/tag/v1.0.1) or the [website](https://goekdeniz-guelmez.github.io/JOSIE/). The iPhone and iPad app, with the Apple Watch app included, is waiting for App Store review; try it now in the [public TestFlight beta](https://testflight.apple.com/join/uMbyh8SU).
 
 ---
 
@@ -74,7 +74,7 @@ Each app is off until you turn it on in Settings → Apple tools, macOS asks you
 | **Sees what you show it** | Turn on the camera and ask about what it sees. Needs an image-capable model. |
 | **Adapts to the room** | Volume follows background noise, with echo cancellation. |
 | **Living sky** | The background follows the real time of day under Apple's Liquid Glass design, with stars and the occasional shooting star at night. |
-| **Personas** | Talk to JOSIE, JARVIS, HAL 9000, Her, Joi or a character you write, each with its own prompt, voice and orb colour. |
+| **Personas** | Talk to JOSIE, JARVIS, HAL 9000, Samantha, Joi or a character you write, each with its own prompt, voice and orb colour. |
 | **Your iPhone, your Mac** | On iPhone and iPad, pick your Mac as the provider, at home or over Tailscale. The call runs on your Mac, you can show Josie a photo, and the phone follows the Mac's memories, Library and name. |
 | **Wake words** | Answers when a sentence starts or ends with your wake word, with a follow-up window and listen-back. Mac only. |
 | **Apple Watch calls** | Start, end and mute a call from your Watch, or connect it straight to your server with the Watch's own microphone. |
@@ -110,7 +110,7 @@ Josie is a native Mac app built with SwiftUI and MLX Swift. Pick a call engine p
 | **Realtime Venus** | inclusionAI | Omni 9B | Qwen3-8B (MiniCPM-o) | 1 s units | 6,000–8,000 tokens | Via your LLM |
 | **caramel-1** | naklecha | 413M | Own 413M, no text | 80 ms | About 4 min | Voice only |
 | **Awaken** | Avera Labs | 8B | Qwen3-8B (Fun-Audio-Chat) | 200 ms | About 3 min | Voice only |
-| **Haru** | Higurashi AI | 4B | Qwen3.5-4B | 133 ms | Up to 60 min | Voice only |
+| **Haru** | Higurashi AI | 4B · 122B-A10B Preview | Qwen3.5-4B · Qwen3.5-122B-A10B (MoE) | 133 ms | Up to 60 min | Voice only |
 | **Sophon-Realtime** | Adventists AI | 4B Flash | Qwen3-4B thinker + Qwen3-TTS talker | 80 ms | 8 exchanges / 120 s | Voice only |
 | **Duplex** | Trelis | duplex-1 200M | Own 200M, two tracks | 80 ms | 3–5 min | Voice only |
 
