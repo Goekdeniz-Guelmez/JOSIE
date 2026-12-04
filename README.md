@@ -28,7 +28,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Josie 1.0.1 is out**, with Haru 122B-A10B Preview, an editable Haru character card and the Samantha persona. Download the Mac app from [Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases/tag/v1.0.1) or the [website](https://goekdeniz-guelmez.github.io/JOSIE/). The iPhone and iPad app, with the Apple Watch app included, is waiting for App Store review; try it now in the [public TestFlight beta](https://testflight.apple.com/join/uMbyh8SU).
+> **Josie 1.0.2 is out**: Haru now plays your selected persona, and custom Hugging Face fine-tunes of any size work on every native call engine. Download the Mac app from [Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases/tag/v1.0.2) or the [website](https://goekdeniz-guelmez.github.io/JOSIE/). The iPhone and iPad app, with the Apple Watch app included, is waiting for App Store review; try it now in the [public TestFlight beta](https://testflight.apple.com/join/uMbyh8SU).
 
 ---
 

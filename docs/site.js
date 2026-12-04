@@ -220,7 +220,7 @@
     var s = secondsLeft();
     var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
     if (units.days) { units.days.textContent = pad(d); units.hours.textContent = pad(h); units.minutes.textContent = pad(m); units.seconds.textContent = pad(sec); }
-    if (shortCountdown) shortCountdown.textContent = s ? 'Dec 1 · ' + d + 'd ' + pad(h) + 'h ' + pad(m) + 'm ' + pad(sec) + 's' : 'v1.0.1 · Out now';
+    if (shortCountdown) shortCountdown.textContent = s ? 'Dec 1 · ' + d + 'd ' + pad(h) + 'h ' + pad(m) + 'm ' + pad(sec) + 's' : 'v1.0.2 · Out now';
   }
   tick();
   setInterval(tick, 1000);
