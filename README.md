@@ -28,7 +28,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Josie 1.0.2 is out**: Haru now plays your selected persona, and custom Hugging Face fine-tunes of any size work on every native call engine. Download the Mac app from [Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases/tag/v1.0.2) or the [website](https://goekdeniz-guelmez.github.io/JOSIE/). The iPhone and iPad app, with the Apple Watch app included, is waiting for App Store review; try it now in the [public TestFlight beta](https://testflight.apple.com/join/uMbyh8SU).
+> **Josie 1.0.3 is out**: Projects mode lets JOSIE work in a folder on your Mac (⌘3), every voice gets a person card she can fill in herself when you introduce someone, and the OpenAI provider is now just called OpenAI. Download the Mac app from [Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases/tag/v1.0.3) or the [website](https://goekdeniz-guelmez.github.io/JOSIE/). The iPhone and iPad app, with the Apple Watch app included, is waiting for App Store review; try it now in the [public TestFlight beta](https://testflight.apple.com/join/uMbyh8SU).
 
 ---
 
@@ -78,7 +78,9 @@ Each app is off until you turn it on in Settings → Apple tools, macOS asks you
 | **Your iPhone, your Mac** | On iPhone and iPad, pick your Mac as the provider, at home or over Tailscale. The call runs on your Mac, you can show Josie a photo, and the phone follows the Mac's memories, Library and name. |
 | **Wake words** | Answers when a sentence starts or ends with your wake word, with a follow-up window and listen-back. Mac only. |
 | **Apple Watch calls** | Start, end and mute a call from your Watch, or connect it straight to your server with the Watch's own microphone. |
-| **Your choice of model** | Use Ollama, Anthropic's Claude through the Messages API, an OpenAI-compatible service or Apple Intelligence for the language model. |
+| **Your choice of model** | Use Ollama, Anthropic's Claude through the Messages API, OpenAI (or any compatible service) or Apple Intelligence for the language model. |
+| **Projects** | Link a folder on your Mac (⌘3) and JOSIE reads, edits and runs commands in it, with a Changes panel and a live terminal. Works from a call too. Mac only. |
+| **Remembers who's who** | Every voice has a person card: who they are to you and a few notes. Introduce someone in a call ("this is my sister Mia") and JOSIE names their voice when they speak. |
 | **Documents, pictures and media** | The Library reads Word and PowerPoint files, pictures and PDF figures, and embeds audio and video for search. |
 | **Speech that rests** | Unloads the speech models after a quiet period you set, from 5 to 240 minutes. The next call loads them again. |
 | **API wall** | A full-width dashboard shows the local API's clients, streams and tool calls at a glance. `/v1/realtime` talks to the loaded full-duplex engine, with up to four live or realtime sessions. |
@@ -120,11 +122,12 @@ When no call has run for a while (5 to 240 minutes, 15 by default), the speech m
 
 ## Make it yours
 
-- **Models: A mind of your choosing.** Keep the language model on your Mac with Ollama, connect Claude or an OpenAI-compatible service, or choose Apple Intelligence. Set Full or Light prompts for Voice and Chat, and pick how calls run.
+- **Models: A mind of your choosing.** Keep the language model on your Mac with Ollama, connect Claude, OpenAI or a compatible service, or choose Apple Intelligence. Set Full or Light prompts for Voice and Chat, and pick how calls run.
 - **Tools & MCP: Connected. On your terms.** Connect the Apple apps you use, turn on web search, and add MCP servers. Set Read, Add or Full access per tool.
 - **Memory: Pick up the thread.** JOSIE remembers useful facts, finds things in earlier conversations, and pulls the right passage from your documents.
 - **Agents: A little help. A lot more done.** Agent mode searches, reads, checks and hands focused tasks to specialists. Give each one its own instructions, tools and step limit, and call it in with @.
 - **Skills: Your habits. Its instructions.** Turn a set of instructions into a reusable Markdown skill: a writing style, a meeting format, a way of explaining. Attach it with @ when it matters.
+- **Projects: Your code. Its hands.** Link a folder on your Mac and press ⌘3. JOSIE reads files, makes edits and runs commands there, with a Changes panel for every diff and a live terminal beside the thread. Ask for it in a call, too.
 - **Beyond the app: Your Mac, as an endpoint.** Turn on the optional OpenAI-compatible server to use the Mac’s pipeline from other apps, scripts, or your iPhone and iPad.
 
 ## Screenshots and clips
@@ -159,6 +162,19 @@ Click a picture to play the clip. All clips are silent.
 Real captures are unretouched screenshots of the current app from the main branch, taken on 13 November 2026. Selected native settings are unsaved drafts, and no model was downloaded for them. Screens that need a live call or personal data have not been captured yet and are still mockups.
 
 <details open>
+<summary><b>New in 1.0.3</b> (2)</summary>
+<br>
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top"><a href="docs/images/mac-projects-1600.webp"><img src="docs/images/mac-projects-800.webp" alt="Projects on the Mac: linked projects in the sidebar, the open project's sessions and a coding turn in its thread (mockup)"></a><br><sub><b>Projects</b>: JOSIE works in a folder on your Mac (mockup)</sub></td>
+    <td width="50%" align="center" valign="top"><a href="docs/images/mac-voice-id-1600.webp"><img src="docs/images/mac-voice-id-800.webp" alt="Voice ID with person cards under Known speakers: relationship and notes for each voice (mockup)"></a><br><sub><b>Person cards</b>: who each voice is to you (mockup)</sub></td>
+  </tr>
+</table>
+
+</details>
+
+<details>
 <summary><b>Mac</b> (6)</summary>
 <br>
 
@@ -246,7 +262,7 @@ Real captures are unretouched screenshots of the current app from the main branc
     <td width="50%" align="center" valign="top"><a href="docs/images/mac-library-1600.webp"><img src="docs/images/mac-library-800.webp" alt="The Library window with filters and a chunk preview (mockup)"></a><br><sub>The Library (mockup)</sub></td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><a href="docs/images/mac-voice-id-1600.webp"><img src="docs/images/mac-voice-id-800.webp" alt="Voice ID enrolment with three phrases (mockup)"></a><br><sub>Voice ID (mockup)</sub></td>
+    <td width="50%" align="center" valign="top"><a href="docs/images/mac-voice-id-1600.webp"><img src="docs/images/mac-voice-id-800.webp" alt="Voice ID enrolment with three phrases and the Known speakers person cards (mockup)"></a><br><sub>Voice ID (mockup)</sub></td>
     <td width="50%" align="center" valign="top"><a href="docs/images/mac-dashboard-highlights-1600.webp"><img src="docs/images/mac-dashboard-highlights-800.webp" alt="Dashboard highlights: Wrapped tiles and records (mockup)"></a><br><sub>Highlights (mockup)</sub></td>
   </tr>
   <tr>
