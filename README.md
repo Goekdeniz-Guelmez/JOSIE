@@ -28,7 +28,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Josie 1.0.3 is out**: Projects mode lets JOSIE work in a folder on your Mac (⌘3), every voice gets a person card she can fill in herself when you introduce someone, and the OpenAI provider is now just called OpenAI. Download the Mac app from [Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases/tag/v1.0.3) or the [website](https://goekdeniz-guelmez.github.io/JOSIE/). The iPhone and iPad app, with the Apple Watch app included, is waiting for App Store review; try it now in the [public TestFlight beta](https://testflight.apple.com/join/uMbyh8SU).
+> **Josie 1.0.4 is out**: during a call you now see project work running, with a capsule per project agent that turns amber when it needs your OK. It builds on 1.0.3, which added Projects mode (JOSIE works in a folder on your Mac, ⌘3), a person card for every voice and the simpler OpenAI provider. Download the Mac app from [Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases/tag/v1.0.4) or the [website](https://goekdeniz-guelmez.github.io/JOSIE/). The iPhone and iPad app, with the Apple Watch app included, is waiting for App Store review; try it now in the [public TestFlight beta](https://testflight.apple.com/join/uMbyh8SU).
 
 ---
 
