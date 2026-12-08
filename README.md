@@ -28,7 +28,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Josie 1.0.4 is out**: during a call you now see project work running, with a capsule per project agent that turns amber when it needs your OK. It builds on 1.0.3, which added Projects mode (JOSIE works in a folder on your Mac, ⌘3), a person card for every voice and the simpler OpenAI provider. Download the Mac app from [Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases/tag/v1.0.4) or the [website](https://goekdeniz-guelmez.github.io/JOSIE/). The iPhone and iPad app, with the Apple Watch app included, is waiting for App Store review; try it now in the [public TestFlight beta](https://testflight.apple.com/join/uMbyh8SU).
+> **Josie 1.0.5 is out**: fixes for Projects. A project with several sessions opens in the sidebar again, with its sessions and New session; work keeps running when you switch to another session or project, with a spinner in the sidebar showing where; and Voice keeps your projects in the sidebar when you come from Projects. 1.0.4 added project work on the call screen, with a capsule per project agent that turns amber when it needs your OK; 1.0.3 added Projects mode (JOSIE works in a folder on your Mac, ⌘3), a person card for every voice and the simpler OpenAI provider. Download the Mac app from [Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases/tag/v1.0.5) or the [website](https://goekdeniz-guelmez.github.io/JOSIE/). The iPhone and iPad app, with the Apple Watch app included, is waiting for App Store review; try it now in the [public TestFlight beta](https://testflight.apple.com/join/uMbyh8SU).
 
 ---
 
