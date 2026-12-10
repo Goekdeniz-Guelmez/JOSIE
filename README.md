@@ -28,7 +28,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Josie 1.0.5 is out**: fixes for Projects. A project with several sessions opens in the sidebar again, with its sessions and New session; work keeps running when you switch to another session or project, with a spinner in the sidebar showing where; and Voice keeps your projects in the sidebar when you come from Projects. 1.0.4 added project work on the call screen, with a capsule per project agent that turns amber when it needs your OK; 1.0.3 added Projects mode (JOSIE works in a folder on your Mac, ⌘3), a person card for every voice and the simpler OpenAI provider. Download the Mac app from [Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases/tag/v1.0.5) or the [website](https://goekdeniz-guelmez.github.io/JOSIE/). The iPhone and iPad app, with the Apple Watch app included, is waiting for App Store review; try it now in the [public TestFlight beta](https://testflight.apple.com/join/uMbyh8SU).
+> **Josie 1.0.6 is out**: two new on-device speech engines. **Reverb-TTS** by Software Mansion speaks in German, English, Spanish, French, Italian, Polish and Portuguese with 16 voices and clones a voice from a short clip and its transcript (its weights are for noncommercial use). **Cohere Transcribe 2.0**, Nano or 2B, hears 14 languages with punctuation. Both download from their makers and can be made 4-, 6- or 8-bit on your Mac. 1.0.5 fixed Projects (sessions in the sidebar, work that keeps running when you switch); 1.0.4 added project work on the call screen; 1.0.3 added Projects mode (JOSIE works in a folder on your Mac, ⌘3), a person card for every voice and the simpler OpenAI provider. Download the Mac app from [Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases/tag/v1.0.6) or the [website](https://goekdeniz-guelmez.github.io/JOSIE/). The iPhone and iPad app, with the Apple Watch app included, is waiting for App Store review; try it now in the [public TestFlight beta](https://testflight.apple.com/join/uMbyh8SU).
 
 ---
 
@@ -66,8 +66,8 @@ Each app is off until you turn it on in Settings → Apple tools, macOS asks you
 |---|---|
 | **Real conversation** | Knows when you've finished talking. Interrupt Josie just by speaking. |
 | **Knows your voice** | Learns you from three short phrases and tells people apart. |
-| **Voices you choose** | Pick a preset, clone a voice from a short recording, or describe a new one in words. Fourteen speech engines, among them Qwen3-TTS, Kokoro, Gradium Phonon, Ming-3.0 and ZONOS3-Mini with 27 voices and 44.1 kHz audio. |
-| **Choose how it hears** | Ten speech recognition engines, among them Qwen3-ASR, NVIDIA Parakeet, Voxtral Realtime, Whisper, IBM Granite Speech and Apple's on-device recognizer. All on your Mac. |
+| **Voices you choose** | Pick a preset, clone a voice from a short recording, or describe a new one in words. Fifteen speech engines, among them Qwen3-TTS, Kokoro, Gradium Phonon, Ming-3.0, ZONOS3-Mini with 27 voices and 44.1 kHz audio, and Reverb-TTS in seven European languages. |
+| **Choose how it hears** | Eleven speech recognition engines, among them Qwen3-ASR, NVIDIA Parakeet, Voxtral Realtime, Whisper, IBM Granite Speech, Cohere Transcribe 2.0 and Apple's on-device recognizer. All on your Mac. |
 | **Native call engines** | Nine experimental speech-to-speech engines: LFM3, Nemotron VoiceChat, Moshi, Realtime Venus, caramel-1, Awaken, Haru, Sophon-Realtime and Trelis Duplex. Eight are full duplex and listen while they speak. Add your own Hugging Face fine-tune. |
 | **Private by design** | Hearing, voice recognition and speech run on your Mac. Your data stays on your Mac. No account. |
 | **Takes real action** | Adds reminders and events, finds places in Maps and drafts Messages (you tap Send). Each one is off until you turn it on. |
@@ -95,10 +95,10 @@ Josie is a native Mac app built with SwiftUI and MLX Swift. Pick a call engine p
 **The cascaded pipeline** (the default):
 
 - **Listening:** echo cancellation and an echo gate keep JOSIE's own voice out. Silero VAD notices when you speak, and Smart Turn v3 decides whether you've finished, may have finished (the language model starts early, its answer held back), or are still talking.
-- **Speech recognition:** Qwen3-ASR by default, or one of nine others, including NVIDIA Parakeet, Voxtral Realtime, Whisper and Apple's on-device recognizer (chosen in Settings).
+- **Speech recognition:** Qwen3-ASR by default, or one of ten others, including NVIDIA Parakeet, Voxtral Realtime, Whisper, Cohere Transcribe 2.0 and Apple's on-device recognizer (chosen in Settings).
 - **Who's speaking:** WeSpeaker, ported to MLX, recognises your voice and any voices you add.
 - **The brain:** a language model in [Ollama](https://ollama.com) on your Mac (`qwen3.5:0.8b` by default), with up to 5 tool rounds per turn. In Settings you can switch to Anthropic's Claude or any OpenAI-compatible service with your own key, or to Apple Intelligence on macOS 26.
-- **Speech:** Qwen3-TTS by default, with voice cloning and voice design, or one of thirteen others, including Kokoro, Gradium Phonon and ZONOS3-Mini (chosen in Settings). Replies are spoken in chunks while they are still being written.
+- **Speech:** Qwen3-TTS by default, with voice cloning and voice design, or one of fourteen others, including Kokoro, Gradium Phonon, ZONOS3-Mini and Reverb-TTS (chosen in Settings). Replies are spoken in chunks while they are still being written.
 - **Barge-in:** a second of your voice stops playback with a short fade, and the conversation keeps only the words you actually heard.
 
 **All ten engines** (native engines are experimental; memory figures are approximate):
