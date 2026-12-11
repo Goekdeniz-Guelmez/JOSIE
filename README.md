@@ -28,7 +28,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Josie 1.0.6 is out**: two new on-device speech engines. **Reverb-TTS** by Software Mansion speaks in German, English, Spanish, French, Italian, Polish and Portuguese with 16 voices and clones a voice from a short clip and its transcript (its weights are for noncommercial use). **Cohere Transcribe 2.0**, Nano or 2B, hears 14 languages with punctuation. Both download from their makers and can be made 4-, 6- or 8-bit on your Mac. 1.0.5 fixed Projects (sessions in the sidebar, work that keeps running when you switch); 1.0.4 added project work on the call screen; 1.0.3 added Projects mode (JOSIE works in a folder on your Mac, ⌘3), a person card for every voice and the simpler OpenAI provider. Download the Mac app from [Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases/tag/v1.0.6) or the [website](https://goekdeniz-guelmez.github.io/JOSIE/). The iPhone and iPad app, with the Apple Watch app included, is waiting for App Store review; try it now in the [public TestFlight beta](https://testflight.apple.com/join/uMbyh8SU).
+> **Josie 1.0.7 is out**: a new call engine, **AmphionLive-1.0**, in 0.6B, 1.7B, 4B and 9B. It listens while it speaks, stops when you talk over it, and hands work such as a web search to your agent while it keeps talking with you, then tells you the result, in your cloned voice. Your own fine-tunes and other sizes load from Hugging Face, and it can be made 4-, 6- or 8-bit on your Mac. 1.0.6 added Reverb-TTS and Cohere Transcribe 2.0; 1.0.5 fixed Projects (sessions in the sidebar, work that keeps running when you switch); 1.0.4 added project work on the call screen; 1.0.3 added Projects mode (JOSIE works in a folder on your Mac, ⌘3), a person card for every voice and the simpler OpenAI provider. Download the Mac app from [Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases/tag/v1.0.7) or the [website](https://goekdeniz-guelmez.github.io/JOSIE/). The iPhone and iPad app, with the Apple Watch app included, is waiting for App Store review; try it now in the [public TestFlight beta](https://testflight.apple.com/join/uMbyh8SU).
 
 ---
 
@@ -68,7 +68,7 @@ Each app is off until you turn it on in Settings → Apple tools, macOS asks you
 | **Knows your voice** | Learns you from three short phrases and tells people apart. |
 | **Voices you choose** | Pick a preset, clone a voice from a short recording, or describe a new one in words. Fifteen speech engines, among them Qwen3-TTS, Kokoro, Gradium Phonon, Ming-3.0, ZONOS3-Mini with 27 voices and 44.1 kHz audio, and Reverb-TTS in seven European languages. |
 | **Choose how it hears** | Eleven speech recognition engines, among them Qwen3-ASR, NVIDIA Parakeet, Voxtral Realtime, Whisper, IBM Granite Speech, Cohere Transcribe 2.0 and Apple's on-device recognizer. All on your Mac. |
-| **Native call engines** | Nine experimental speech-to-speech engines: LFM3, Nemotron VoiceChat, Moshi, Realtime Venus, caramel-1, Awaken, Haru, Sophon-Realtime and Trelis Duplex. Eight are full duplex and listen while they speak. Add your own Hugging Face fine-tune. |
+| **Native call engines** | Ten experimental speech-to-speech engines: LFM3, Nemotron VoiceChat, Moshi, Realtime Venus, caramel-1, Awaken, Haru, Sophon-Realtime, Trelis Duplex and AmphionLive. Nine are full duplex and listen while they speak. Add your own Hugging Face fine-tune. |
 | **Private by design** | Hearing, voice recognition and speech run on your Mac. Your data stays on your Mac. No account. |
 | **Takes real action** | Adds reminders and events, finds places in Maps and drafts Messages (you tap Send). Each one is off until you turn it on. |
 | **Sees what you show it** | Turn on the camera and ask about what it sees. Needs an image-capable model. |
@@ -90,7 +90,7 @@ Each app is off until you turn it on in Settings → Apple tools, macOS asks you
 
 ## Ten ways to hold a conversation
 
-Josie is a native Mac app built with SwiftUI and MLX Swift. Pick a call engine per call: the cascaded pipeline chains specialist models you choose yourself, and the nine native engines are single speech-to-speech models. Everything except the language model runs on your Mac's Apple Silicon.
+Josie is a native Mac app built with SwiftUI and MLX Swift. Pick a call engine per call: the cascaded pipeline chains specialist models you choose yourself, and the ten native engines are single speech-to-speech models. Everything except the language model runs on your Mac's Apple Silicon.
 
 **The cascaded pipeline** (the default):
 
@@ -101,7 +101,7 @@ Josie is a native Mac app built with SwiftUI and MLX Swift. Pick a call engine p
 - **Speech:** Qwen3-TTS by default, with voice cloning and voice design, or one of fourteen others, including Kokoro, Gradium Phonon, ZONOS3-Mini and Reverb-TTS (chosen in Settings). Replies are spoken in chunks while they are still being written.
 - **Barge-in:** a second of your voice stops playback with a short fade, and the conversation keeps only the words you actually heard.
 
-**All ten engines** (native engines are experimental; memory figures are approximate):
+**All eleven engines** (native engines are experimental; memory figures are approximate):
 
 | Engine | Made by | Size | Core | Step | Remembers | Tools in JOSIE |
 |---|---|---|---|---|---|---|
@@ -115,8 +115,9 @@ Josie is a native Mac app built with SwiftUI and MLX Swift. Pick a call engine p
 | **Haru** | Higurashi AI | 4B · 122B-A10B Preview | Qwen3.5-4B · Qwen3.5-122B-A10B (MoE) | 133 ms | Up to 60 min | Voice only |
 | **Sophon-Realtime** | Adventists AI | 4B Flash | Qwen3-4B thinker + Qwen3-TTS talker | 80 ms | 8 exchanges / 120 s | Voice only |
 | **Duplex** | Trelis | duplex-1 200M | Own 200M, two tracks | 80 ms | 3–5 min | Voice only |
+| **AmphionLive** | Amphion | 0.6B · 1.7B · 4B · 9B | Qwen3 / Qwen3.5 thinker + Qwen3-TTS talker | 80 ms | Whole call (about 50 min on 0.6B–4B) | Via your LLM |
 
-LFM3 answers your finished turn; the other eight native engines are full duplex. "Via your LLM" means the engine hands a request to the language model you selected, which runs your tools and returns the result to be spoken. The [website](https://goekdeniz-guelmez.github.io/JOSIE/#how) draws each engine's architecture, step by step. Sketches of the [Mac voice pipeline](docs/diagrams/02-mac-voice-pipeline.png), [tool routing](docs/diagrams/04-tools-architecture.png) and [iPhone-to-Mac calls](docs/diagrams/06-iphone-mac-live-sequence.png) are in `docs/diagrams`.
+LFM3 answers your finished turn; the other nine native engines are full duplex. "Via your LLM" means the engine hands a request to the language model you selected, which runs your tools and returns the result to be spoken. The [website](https://goekdeniz-guelmez.github.io/JOSIE/#how) draws each engine's architecture, step by step. Sketches of the [Mac voice pipeline](docs/diagrams/02-mac-voice-pipeline.png), [tool routing](docs/diagrams/04-tools-architecture.png) and [iPhone-to-Mac calls](docs/diagrams/06-iphone-mac-live-sequence.png) are in `docs/diagrams`.
 
 When no call has run for a while (5 to 240 minutes, 15 by default), the speech models unload; the next call loads them again. After setup, everything works offline except the language model, which runs in Ollama on your Mac.
 
