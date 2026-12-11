@@ -19,7 +19,7 @@
         <a href="#actions">What it does</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#yours">Make it yours</a><a href="#faq">FAQ</a>
       </nav>
       <div class="nav__end">
-        <span class="nav__countdown" data-countdown-short>v1.0.6 · Out now</span>
+        <span class="nav__countdown" data-countdown-short>v1.0.7 · Out now</span>
         <a class="btn btn--primary btn--sm" href="https://github.com/Goekdeniz-Guelmez/JOSIE/releases" data-download>Download <svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg></a>
       </div>
     </header>
@@ -28,7 +28,7 @@
       <span id="top"></span>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__copy">
-        <p class="pill glass reveal"><span class="dot"></span>JOSIE 1.0.6 is out · Free for Apple Silicon</p>
+        <p class="pill glass reveal"><span class="dot"></span>JOSIE 1.0.7 is out · Free for Apple Silicon</p>
         <h1 id="hero-title" class="display reveal">Your Mac.<br>With a voice.</h1>
         <p class="lede reveal">Meet JOSIE. Talk the way you talk, interrupt whenever you like, and let it take care of the small things. Hearing and speech stay on your Mac.</p>
         <div class="btns reveal">
@@ -82,7 +82,7 @@
 
       <ul class="proof">
         <li class=""><b>On-device</b><span>Hearing, voice ID and speech run on your Mac.</span></li>
-        <li class=""><b>15 · 11 · 8</b><span>Voice, recognition and full-duplex engines.</span></li>
+        <li class=""><b>15 · 11 · 9</b><span>Voice, recognition and full-duplex engines.</span></li>
         <li class=""><b>No account</b><span>Download it, open it, talk.</span></li>
         <li class=""><b>Free</b><span>For every Apple Silicon Mac.</span></li>
       </ul>
@@ -179,7 +179,7 @@
         </article>
         <article class="tile tile--wide tile--split reveal">
           <div><h3>Pick a voice. Or describe one.</h3><p>Choose a preset, clone a voice from a short recording, or describe a new one in words. Swap the ears and the voice engine whenever you like.</p></div>
-          <ul class="counts"><li><b>15</b>speech engines</li><li><b>11</b>recognition engines</li><li><b>8</b>full-duplex engines</li></ul>
+          <ul class="counts"><li><b>15</b>speech engines</li><li><b>11</b>recognition engines</li><li><b>9</b>full-duplex engines</li></ul>
         </article>
         <article class="tile tile--watch reveal">
           <h3>On your wrist, too.</h3>
@@ -197,8 +197,8 @@
       <div class="sec__head">
         <div>
           <p class="eyebrow reveal">Under the hood</p>
-          <h2 id="how-title" class="h2 reveal">Ten ways to hold<br>a conversation.</h2>
-          <p class="lede reveal">The cascaded pipeline chains specialist models you choose yourself. The nine native engines are single speech-to-speech models: LFM3 answers your finished turn, the other eight are full duplex and listen while they speak. Pick one per call. All of them run on your Mac.</p>
+          <h2 id="how-title" class="h2 reveal">Eleven ways to hold<br>a conversation.</h2>
+          <p class="lede reveal">The cascaded pipeline chains specialist models you choose yourself. The ten native engines are single speech-to-speech models: LFM3 answers your finished turn, the other nine are full duplex and listen while they speak. Pick one per call. All of them run on your Mac.</p>
         </div>
       </div>
       <div class="engines-view" data-tabs>
@@ -229,6 +229,8 @@
               <span><b>Sophon-Realtime</b><small>Adventists AI · 4B Flash</small></span><span class="tag tag--voice">Voice only</span>
             </button><button type="button" role="tab" id="engine-duplex-tab" aria-controls="engine-duplex" aria-selected="false" class="engine-tab">
               <span><b>Duplex</b><small>Trelis · duplex-1 200M</small></span><span class="tag tag--voice">Voice only</span>
+            </button><button type="button" role="tab" id="engine-amphionlive-tab" aria-controls="engine-amphionlive" aria-selected="false" class="engine-tab">
+              <span><b>AmphionLive</b><small>Amphion · 0.6B · 1.7B · 4B · 9B</small></span><span class="tag tag--tools">Via your LLM</span>
             </button>
             </div>
             <div class="engines__view">
@@ -274,6 +276,13 @@
             
             <p class="engine__note">Reads 8 codebooks of its own voice and 8 of yours. Its voice varies: it learned it from conversations.</p>
             <dl class="facts"><div><dt>Remembers</dt><dd>3,000 frames, about 4 minutes</dd></div><div><dt>Memory</dt><dd>About 2 GB at BF16</dd></div><div><dt>Speed</dt><dd>About 19 ms per 80 ms frame</dd></div><div><dt>Tools</dt><dd>None, no persona</dd></div></dl>
+          </article><article role="tabpanel" id="engine-amphionlive" aria-labelledby="engine-amphionlive-tab" class="engine">
+            <header><div><p class="engine__kind">Native · full duplex · Amphion · 0.6B · 1.7B · 4B · 9B</p><h3>AmphionLive</h3></div><a class="link" href="https://huggingface.co/AmphionLive/AmphionLive-1.0-4B" target="_blank" rel="noopener">Model card ↗</a></header>
+            <p class="engine__summary">An agent that keeps talking while it works: every 80 ms it decides to stay quiet, speak, stop for you, or hand a task to your language model.</p>
+            <ol class="flow" aria-label="AmphionLive architecture, in order"><li class="flow__step flow__step--in"><span>Listen</span><b>Your voice</b><small>16 kHz</small></li><li class="flow__step flow__step--in"><span>Listen</span><b>Nemotron streaming encoder</b><small>NVIDIA FastConformer, one vector per 80 ms</small></li><li class="flow__step flow__step--core"><span>Think</span><b>Thinker + duplex heads</b><small>Qwen3 or Qwen3.5, fusion and yield heads</small></li><li class="flow__step flow__step--core"><span>Think</span><b>Delegation</b><small>Tasks go to your language model; progress and results come back</small></li><li class="flow__step flow__step--out"><span>Speak</span><b>Talker</b><small>Qwen3-TTS 0.6B, clause by clause</small></li><li class="flow__step flow__step--out"><span>Speak</span><b>Your selected voice</b><small>24 kHz, cloned from your clip</small></li></ol>
+            <p class="engine__side"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M4 7h11a5 5 0 0 1 0 10H8M8 13l-4 4 4 4"/></svg><span><b>Stops for you.</b> A yield head listens to your voice while it speaks and ends its reply when you talk over it; what you said is replayed to the thinker.</span></p>
+            <p class="engine__note">Ask for something that takes work and it says it is on it, keeps the conversation going, and speaks the result when your agent returns it. English and Chinese.</p>
+            <dl class="facts"><div><dt>Remembers</dt><dd>The whole call, about 50 min on 0.6B–4B</dd></div><div><dt>Memory</dt><dd>9B: about 12 GB at 8-bit, 8 GB at 4-bit</dd></div><div><dt>Speed</dt><dd>0.6B about 2.4× real time on an M4 Pro</dd></div><div><dt>Tools</dt><dd>Delegation to your language model</dd></div></dl>
           </article><article role="tabpanel" id="engine-awaken" aria-labelledby="engine-awaken-tab" class="engine">
             <header><div><p class="engine__kind">Native · full duplex · Avera Labs · 8B</p><h3>Awaken</h3></div><a class="link" href="https://huggingface.co/openmartdev/AwakenFullDuplex-FunAudioChat" target="_blank" rel="noopener">Model card ↗</a></header>
             <p class="engine__summary">A half-duplex model taught full-duplex manners: every 200 ms your audio and its own voice tokens are added into one step.</p>
@@ -302,6 +311,13 @@
             
             <p class="engine__note">A research checkpoint: much of its speech is not intelligible yet.</p>
             <dl class="facts"><div><dt>Remembers</dt><dd>4,096 positions, about 3 to 5 minutes</dd></div><div><dt>Memory</dt><dd>About 1.5 GB at FP32, 400 MB at 8-bit</dd></div><div><dt>Speed</dt><dd>About 20 ms per 80 ms frame</dd></div><div><dt>Tools</dt><dd>None, no persona</dd></div></dl>
+          </article><article role="tabpanel" id="engine-amphionlive" aria-labelledby="engine-amphionlive-tab" class="engine">
+            <header><div><p class="engine__kind">Native · full duplex · Amphion · 0.6B · 1.7B · 4B · 9B</p><h3>AmphionLive</h3></div><a class="link" href="https://huggingface.co/AmphionLive/AmphionLive-1.0-4B" target="_blank" rel="noopener">Model card ↗</a></header>
+            <p class="engine__summary">An agent that keeps talking while it works: every 80 ms it decides to stay quiet, speak, stop for you, or hand a task to your language model.</p>
+            <ol class="flow" aria-label="AmphionLive architecture, in order"><li class="flow__step flow__step--in"><span>Listen</span><b>Your voice</b><small>16 kHz</small></li><li class="flow__step flow__step--in"><span>Listen</span><b>Nemotron streaming encoder</b><small>NVIDIA FastConformer, one vector per 80 ms</small></li><li class="flow__step flow__step--core"><span>Think</span><b>Thinker + duplex heads</b><small>Qwen3 or Qwen3.5, fusion and yield heads</small></li><li class="flow__step flow__step--core"><span>Think</span><b>Delegation</b><small>Tasks go to your language model; progress and results come back</small></li><li class="flow__step flow__step--out"><span>Speak</span><b>Talker</b><small>Qwen3-TTS 0.6B, clause by clause</small></li><li class="flow__step flow__step--out"><span>Speak</span><b>Your selected voice</b><small>24 kHz, cloned from your clip</small></li></ol>
+            <p class="engine__side"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M4 7h11a5 5 0 0 1 0 10H8M8 13l-4 4 4 4"/></svg><span><b>Stops for you.</b> A yield head listens to your voice while it speaks and ends its reply when you talk over it; what you said is replayed to the thinker.</span></p>
+            <p class="engine__note">Ask for something that takes work and it says it is on it, keeps the conversation going, and speaks the result when your agent returns it. English and Chinese.</p>
+            <dl class="facts"><div><dt>Remembers</dt><dd>The whole call, about 50 min on 0.6B–4B</dd></div><div><dt>Memory</dt><dd>9B: about 12 GB at 8-bit, 8 GB at 4-bit</dd></div><div><dt>Speed</dt><dd>0.6B about 2.4× real time on an M4 Pro</dd></div><div><dt>Tools</dt><dd>Delegation to your language model</dd></div></dl>
           </article>
             </div>
           </div>
@@ -309,9 +325,9 @@
         <div role="tabpanel" id="view-compare" aria-labelledby="view-compare-tab">
           <div class="table">
             <table>
-              <caption class="sr-only">All ten call engines compared</caption>
+              <caption class="sr-only">All eleven call engines compared</caption>
               <thead><tr><th scope="col">Engine</th><th scope="col">Size</th><th scope="col">Core</th><th scope="col">Step</th><th scope="col">Remembers</th><th scope="col">Tools in JOSIE</th></tr></thead>
-              <tbody><tr><th scope="row">Cascaded pipeline<small>JOSIE</small></th><td>Your choice</td><td>Your language model</td><td>Per turn</td><td>Last 40 turns</td><td class="tag--tools">All tools</td></tr><tr><th scope="row">LFM3<small>Liquid AI</small></th><td>Audio 2B · Omni 2B</td><td>LFM3 2B</td><td>Whole turns</td><td>24,576 tokens</td><td class="tag--tools">Via your LLM</td></tr><tr><th scope="row">Nemotron VoiceChat<small>NVIDIA</small></th><td>11B</td><td>Nemotron-H, 56 layers</td><td>80 ms</td><td>About 8 min</td><td class="tag--tools">Via your LLM</td></tr><tr><th scope="row">Moshi<small>Kyutai</small></th><td>7B</td><td>Helium 7B + depth transformer</td><td>80 ms</td><td>About 4 min</td><td class="tag--rag">RAG variant</td></tr><tr><th scope="row">Realtime Venus<small>inclusionAI</small></th><td>Omni 9B</td><td>Qwen3-8B (MiniCPM-o)</td><td>1 s units</td><td>6,000–8,000 tokens</td><td class="tag--tools">Via your LLM</td></tr><tr><th scope="row">caramel-1<small>naklecha</small></th><td>413M</td><td>Own 413M, no text</td><td>80 ms</td><td>About 4 min</td><td class="tag--voice">Voice only</td></tr><tr><th scope="row">Awaken<small>Avera Labs</small></th><td>8B</td><td>Qwen3-8B (Fun-Audio-Chat)</td><td>200 ms</td><td>About 3 min</td><td class="tag--voice">Voice only</td></tr><tr><th scope="row">Haru<small>Higurashi AI</small></th><td>4B · 122B-A10B</td><td>Qwen3.5-4B · Qwen3.5-122B-A10B</td><td>133 ms</td><td>Up to 60 min</td><td class="tag--voice">Voice only</td></tr><tr><th scope="row">Sophon-Realtime<small>Adventists AI</small></th><td>4B Flash</td><td>Qwen3-4B thinker + Qwen3-TTS talker</td><td>80 ms</td><td>8 exchanges / 120 s</td><td class="tag--voice">Voice only</td></tr><tr><th scope="row">Duplex<small>Trelis</small></th><td>duplex-1 200M</td><td>Own 200M, two tracks</td><td>80 ms</td><td>3–5 min</td><td class="tag--voice">Voice only</td></tr></tbody>
+              <tbody><tr><th scope="row">Cascaded pipeline<small>JOSIE</small></th><td>Your choice</td><td>Your language model</td><td>Per turn</td><td>Last 40 turns</td><td class="tag--tools">All tools</td></tr><tr><th scope="row">LFM3<small>Liquid AI</small></th><td>Audio 2B · Omni 2B</td><td>LFM3 2B</td><td>Whole turns</td><td>24,576 tokens</td><td class="tag--tools">Via your LLM</td></tr><tr><th scope="row">Nemotron VoiceChat<small>NVIDIA</small></th><td>11B</td><td>Nemotron-H, 56 layers</td><td>80 ms</td><td>About 8 min</td><td class="tag--tools">Via your LLM</td></tr><tr><th scope="row">Moshi<small>Kyutai</small></th><td>7B</td><td>Helium 7B + depth transformer</td><td>80 ms</td><td>About 4 min</td><td class="tag--rag">RAG variant</td></tr><tr><th scope="row">Realtime Venus<small>inclusionAI</small></th><td>Omni 9B</td><td>Qwen3-8B (MiniCPM-o)</td><td>1 s units</td><td>6,000–8,000 tokens</td><td class="tag--tools">Via your LLM</td></tr><tr><th scope="row">caramel-1<small>naklecha</small></th><td>413M</td><td>Own 413M, no text</td><td>80 ms</td><td>About 4 min</td><td class="tag--voice">Voice only</td></tr><tr><th scope="row">Awaken<small>Avera Labs</small></th><td>8B</td><td>Qwen3-8B (Fun-Audio-Chat)</td><td>200 ms</td><td>About 3 min</td><td class="tag--voice">Voice only</td></tr><tr><th scope="row">Haru<small>Higurashi AI</small></th><td>4B · 122B-A10B</td><td>Qwen3.5-4B · Qwen3.5-122B-A10B</td><td>133 ms</td><td>Up to 60 min</td><td class="tag--voice">Voice only</td></tr><tr><th scope="row">Sophon-Realtime<small>Adventists AI</small></th><td>4B Flash</td><td>Qwen3-4B thinker + Qwen3-TTS talker</td><td>80 ms</td><td>8 exchanges / 120 s</td><td class="tag--voice">Voice only</td></tr><tr><th scope="row">Duplex<small>Trelis</small></th><td>duplex-1 200M</td><td>Own 200M, two tracks</td><td>80 ms</td><td>3–5 min</td><td class="tag--voice">Voice only</td></tr><tr><th scope="row">AmphionLive<small>Amphion</small></th><td>0.6B · 1.7B · 4B · 9B</td><td>Qwen3 / Qwen3.5 + Qwen3-TTS talker</td><td>80 ms</td><td>Whole call</td><td class="tag--tools">Via your LLM</td></tr></tbody>
             </table>
           </div>
         </div>
@@ -366,7 +382,7 @@
       <h2 id="cta-title" class="display display--cta reveal">Ready to say hello?</h2>
       <a class="btn btn--primary btn--lg reveal" href="https://github.com/Goekdeniz-Guelmez/JOSIE/releases" data-download>Download for Mac <svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg></a>
       <ul class="social reveal"><li><a class="social__star press" href="https://github.com/Goekdeniz-Guelmez/JOSIE" target="_blank" rel="noopener" data-star><svg viewBox="0 0 16 16" class="i i--fill" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>Star on GitHub</span><b data-stat="stars" hidden></b></a></li><li class="social__count" data-stat-item hidden><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span><b data-stat="downloads"></b> downloads</span></li></ul>
-      <p class="note reveal">Version 1.0.6 · Free · Apple Silicon · macOS 14 or later</p>
+      <p class="note reveal">Version 1.0.7 · Free · Apple Silicon · macOS 14 or later</p>
       <p class="note reveal">iPhone, iPad &amp; Apple Watch: <a class="link" href="https://testflight.apple.com/join/uMbyh8SU" target="_blank" rel="noopener">join the public beta on TestFlight ↗</a></p>
     </section>
 
