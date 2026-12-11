@@ -28,7 +28,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Josie 1.0.7 is out**: a new call engine, **AmphionLive-1.0**, in 0.6B, 1.7B, 4B and 9B. It listens while it speaks, stops when you talk over it, and hands work such as a web search to your agent while it keeps talking with you, then tells you the result, in your cloned voice. Your own fine-tunes and other sizes load from Hugging Face, and it can be made 4-, 6- or 8-bit on your Mac. 1.0.6 added Reverb-TTS and Cohere Transcribe 2.0; 1.0.5 fixed Projects (sessions in the sidebar, work that keeps running when you switch); 1.0.4 added project work on the call screen; 1.0.3 added Projects mode (JOSIE works in a folder on your Mac, ⌘3), a person card for every voice and the simpler OpenAI provider. Download the Mac app from [Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases/tag/v1.0.7) or the [website](https://goekdeniz-guelmez.github.io/JOSIE/). The iPhone and iPad app, with the Apple Watch app included, is waiting for App Store review; try it now in the [public TestFlight beta](https://testflight.apple.com/join/uMbyh8SU).
+> **Josie 1.0.8 is out**: the iPhone and iPad now find JOSIE on your Mac by themselves. On the same network, your Mac shows up in setup and under Providers; tap it, click Allow on the Mac when the codes match, and calls and chat run on the Mac. No address or API key to copy (Tailscale still works away from home). 1.0.7 added **AmphionLive-1.0**, a call engine that hands work to your agent while it keeps talking; 1.0.6 added Reverb-TTS and Cohere Transcribe 2.0; 1.0.5 fixed Projects (sessions in the sidebar, work that keeps running when you switch); 1.0.4 added project work on the call screen; 1.0.3 added Projects mode (JOSIE works in a folder on your Mac, ⌘3), a person card for every voice and the simpler OpenAI provider. Download the Mac app from [Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases/tag/v1.0.8) or the [website](https://goekdeniz-guelmez.github.io/JOSIE/). The iPhone and iPad app, with the Apple Watch app included, is waiting for App Store review; try it now in the [public TestFlight beta](https://testflight.apple.com/join/uMbyh8SU).
 
 ---
 
@@ -75,7 +75,7 @@ Each app is off until you turn it on in Settings → Apple tools, macOS asks you
 | **Adapts to the room** | Volume follows background noise, with echo cancellation. |
 | **Living sky** | The background follows the real time of day under Apple's Liquid Glass design, with stars and the occasional shooting star at night. |
 | **Personas** | Talk to JOSIE, JARVIS, HAL 9000, Samantha, Joi or a character you write, each with its own prompt, voice and orb colour. |
-| **Your iPhone, your Mac** | On iPhone and iPad, pick your Mac as the provider, at home or over Tailscale. The call runs on your Mac, you can show Josie a photo, and the phone follows the Mac's memories, Library and name. |
+| **Your iPhone, your Mac** | At home, the iPhone and iPad find your Mac by themselves: tap it and click Allow on the Mac. Away, use Tailscale. The call runs on your Mac, you can show Josie a photo, and the phone follows the Mac's memories, Library and name. |
 | **Wake words** | Answers when a sentence starts or ends with your wake word, with a follow-up window and listen-back. Mac only. |
 | **Apple Watch calls** | Start, end and mute a call from your Watch, or connect it straight to your server with the Watch's own microphone. |
 | **Your choice of model** | Use Ollama, Anthropic's Claude through the Messages API, OpenAI (or any compatible service) or Apple Intelligence for the language model. |
