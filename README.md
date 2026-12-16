@@ -28,7 +28,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Josie 1.0.11 is out**: your Apple Watch talks to JOSIE on your Mac by itself. Once your iPhone is paired with the Mac, the Watch calls it directly with its own microphone, and falls back to the iPhone if the Mac doesn't answer. Calls from Projects on iPhone and iPad now know the open project too. 1.0.10: calls from Projects know your project. Open a project, switch to Voice and call: "this project" means the one you have open, and the work JOSIE hands off runs in the background while you keep talking, so you can start a big code change, then search the web or ask about the code while it runs. A Projects tag on the Voice screen shows the project, and AmphionLive downloads now show as downloaded in Settings. 1.0.9: Claude through Anthropic works again (replies no longer come back empty), provider problems such as a wrong key, an unknown model or no credit now show as a message instead of an endless spinner, and every API key field shows whether a key is already saved. 1.0.8: the iPhone and iPad find JOSIE on your Mac by themselves. On the same network, your Mac shows up in setup and under Providers; tap it, click Allow on the Mac when the codes match, and calls and chat run on the Mac. No address or API key to copy (Tailscale still works away from home). 1.0.7 added **AmphionLive-1.0**, a call engine that hands work to your agent while it keeps talking; 1.0.6 added Reverb-TTS and Cohere Transcribe 2.0; 1.0.5 fixed Projects (sessions in the sidebar, work that keeps running when you switch); 1.0.4 added project work on the call screen; 1.0.3 added Projects mode (JOSIE works in a folder on your Mac, ⌘3), a person card for every voice and the simpler OpenAI provider. Download the Mac app from [Releases](https://github.com/Goekdeniz-Guelmez/JOSIE/releases/tag/v1.0.11) or the [website](https://goekdeniz-guelmez.github.io/JOSIE/). The iPhone and iPad app, with the Apple Watch app included, is waiting for App Store review; try it now in the [public TestFlight beta](https://testflight.apple.com/join/uMbyh8SU).
+> **Josie 1.0.13 is out**: a new call engine, EdgeIn-Omni 2B by EdgeInstant. It hears your speech directly, judges every 160 ms whether you have finished or are talking over it, answers in its own voice while it writes, looks at your camera when it answers and hands lookups to your language model. Its weights are for non-commercial use only. 1.0.12: ask for a sub-agent in a call on your iPhone or iPad and it starts on your Mac; ordinary chats and calls no longer act as if they were inside one of your projects. 1.0.11: your Apple Watch talks to JOSIE on your Mac by itself.
 
 ---
 
@@ -68,7 +68,7 @@ Each app is off until you turn it on in Settings → Apple tools, macOS asks you
 | **Knows your voice** | Learns you from three short phrases and tells people apart. |
 | **Voices you choose** | Pick a preset, clone a voice from a short recording, or describe a new one in words. Fifteen speech engines, among them Qwen3-TTS, Kokoro, Gradium Phonon, Ming-3.0, ZONOS3-Mini with 27 voices and 44.1 kHz audio, and Reverb-TTS in seven European languages. |
 | **Choose how it hears** | Eleven speech recognition engines, among them Qwen3-ASR, NVIDIA Parakeet, Voxtral Realtime, Whisper, IBM Granite Speech, Cohere Transcribe 2.0 and Apple's on-device recognizer. All on your Mac. |
-| **Native call engines** | Ten experimental speech-to-speech engines: LFM3, Nemotron VoiceChat, Moshi, Realtime Venus, caramel-1, Awaken, Haru, Sophon-Realtime, Trelis Duplex and AmphionLive. Nine are full duplex and listen while they speak. Add your own Hugging Face fine-tune. |
+| **Native call engines** | Eleven experimental speech-to-speech engines: LFM3, Nemotron VoiceChat, Moshi, Realtime Venus, caramel-1, Awaken, Haru, Sophon-Realtime, Trelis Duplex, AmphionLive and EdgeIn-Omni. Ten are full duplex and listen while they speak. Add your own Hugging Face fine-tune. |
 | **Private by design** | Hearing, voice recognition and speech run on your Mac. Your data stays on your Mac. No account. |
 | **Takes real action** | Adds reminders and events, finds places in Maps and drafts Messages (you tap Send). Each one is off until you turn it on. |
 | **Sees what you show it** | Turn on the camera and ask about what it sees. Needs an image-capable model. |
@@ -88,9 +88,9 @@ Each app is off until you turn it on in Settings → Apple tools, macOS asks you
 | **Its own chat prompt** | Write separate instructions for Chat and Voice. Muted in a call? Typed messages still get a text reply. |
 | **Acknowledgements** | Settings → Acknowledgements on Mac, iPhone and iPad lists the projects, model families and licences JOSIE builds on, with thanks to Neywa Labs and Lucas Newman. |
 
-## Ten ways to hold a conversation
+## Twelve ways to hold a conversation
 
-Josie is a native Mac app built with SwiftUI and MLX Swift. Pick a call engine per call: the cascaded pipeline chains specialist models you choose yourself, and the ten native engines are single speech-to-speech models. Everything except the language model runs on your Mac's Apple Silicon.
+Josie is a native Mac app built with SwiftUI and MLX Swift. Pick a call engine per call: the cascaded pipeline chains specialist models you choose yourself, and the eleven native engines are single speech-to-speech models. Everything except the language model runs on your Mac's Apple Silicon.
 
 **The cascaded pipeline** (the default):
 
@@ -101,7 +101,7 @@ Josie is a native Mac app built with SwiftUI and MLX Swift. Pick a call engine p
 - **Speech:** Qwen3-TTS by default, with voice cloning and voice design, or one of fourteen others, including Kokoro, Gradium Phonon, ZONOS3-Mini and Reverb-TTS (chosen in Settings). Replies are spoken in chunks while they are still being written.
 - **Barge-in:** a second of your voice stops playback with a short fade, and the conversation keeps only the words you actually heard.
 
-**All eleven engines** (native engines are experimental; memory figures are approximate):
+**All twelve engines** (native engines are experimental; memory figures are approximate):
 
 | Engine | Made by | Size | Core | Step | Remembers | Tools in JOSIE |
 |---|---|---|---|---|---|---|
@@ -116,6 +116,7 @@ Josie is a native Mac app built with SwiftUI and MLX Swift. Pick a call engine p
 | **Sophon-Realtime** | Adventists AI | 4B Flash | Qwen3-4B thinker + Qwen3-TTS talker | 80 ms | 8 exchanges / 120 s | Voice only |
 | **Duplex** | Trelis | duplex-1 200M | Own 200M, two tracks | 80 ms | 3–5 min | Voice only |
 | **AmphionLive** | Amphion | 0.6B · 1.7B · 4B · 9B | Qwen3 / Qwen3.5 thinker + Qwen3-TTS talker | 80 ms | Whole call (about 50 min on 0.6B–4B) | Via your LLM |
+| **EdgeIn-Omni** | EdgeInstant | 2B | Qwen3.5-2B thinker + talker, camera (weights non-commercial) | 160 ms | 16,384 tokens | Via your LLM |
 
 LFM3 answers your finished turn; the other nine native engines are full duplex. "Via your LLM" means the engine hands a request to the language model you selected, which runs your tools and returns the result to be spoken. The [website](https://goekdeniz-guelmez.github.io/JOSIE/#how) draws each engine's architecture, step by step. Sketches of the [Mac voice pipeline](docs/diagrams/02-mac-voice-pipeline.png), [tool routing](docs/diagrams/04-tools-architecture.png) and [iPhone-to-Mac calls](docs/diagrams/06-iphone-mac-live-sequence.png) are in `docs/diagrams`.
 
