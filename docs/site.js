@@ -220,10 +220,11 @@
     var s = secondsLeft();
     var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
     if (units.days) { units.days.textContent = pad(d); units.hours.textContent = pad(h); units.minutes.textContent = pad(m); units.seconds.textContent = pad(sec); }
-    if (shortCountdown) shortCountdown.textContent = s ? 'Dec 1 · ' + d + 'd ' + pad(h) + 'h ' + pad(m) + 'm ' + pad(sec) + 's' : 'v1.0.13 · Out now';
+    // After launch the label keeps its markup ("v<version> · Out now"); the version inside it follows the latest release.
+    if (shortCountdown && s) shortCountdown.textContent = 'Dec 1 · ' + d + 'd ' + pad(h) + 'h ' + pad(m) + 'm ' + pad(sec) + 's';
   }
   tick();
-  setInterval(tick, 1000);
+  if (secondsLeft()) setInterval(tick, 1000);
 
   var dialog = $('[data-release]');
   var toast = document.getElementById('download-status');
@@ -257,6 +258,17 @@
     return (release.assets || []).filter(function (a) {
       return /\.dmg$/i.test(a.name) && !/(?:x64|x86|intel|amd64)/i.test(a.name) && String(a.browser_download_url).indexOf(RELEASES_URL + '/download/') === 0;
     });
+  }
+
+  // The version on the page (nav label, hero pill, download note) is the newest published release with a Mac DMG,
+  // so a new release needs no site update. The number in the markup is the fallback without JavaScript or GitHub.
+  var versionEls = $$('[data-version]');
+  if (versionEls.length) {
+    github(RELEASES_API).then(function (list) {
+      var latest = publishedReleases(list).filter(function (r) { return !r.prerelease && macDmgs(r).length; })[0];
+      var m = latest && /^v?(\d+(?:\.\d+)+)$/.exec(latest.tag_name || '');
+      if (m) versionEls.forEach(function (el) { el.textContent = m[1]; });
+    }).catch(function () {});
   }
 
   // After launch: resolve the newest Apple Silicon DMG on click, so a new release needs no site update.
