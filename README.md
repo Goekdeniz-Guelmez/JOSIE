@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://goekdeniz-guelmez.github.io/JOSIE/"><b>Website</b></a> ·
   <a href="https://x.com/ActuallyIsaak/status/2111818137947852897">Watch a 6-minute call</a> ·
-  <a href="#ten-ways-to-hold-a-conversation">Call engines</a> ·
+  <a href="#twelve-ways-to-hold-a-conversation">Call engines</a> ·
   <a href="#faq">FAQ</a>
 </p>
 
