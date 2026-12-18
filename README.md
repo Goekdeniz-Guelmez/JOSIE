@@ -28,7 +28,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Josie 1.0.13 is out**: a new call engine, EdgeIn-Omni 2B by EdgeInstant. It hears your speech directly, judges every 160 ms whether you have finished or are talking over it, answers in its own voice while it writes, looks at your camera when it answers and hands lookups to your language model. Its weights are for non-commercial use only. 1.0.12: ask for a sub-agent in a call on your iPhone or iPad and it starts on your Mac; ordinary chats and calls no longer act as if they were inside one of your projects. 1.0.11: your Apple Watch talks to JOSIE on your Mac by itself.
+> **Josie 1.0.14 is out**: Venus-Omni keeps seeing your camera as live video when you switch to it during a call. 1.0.13: a new call engine, EdgeIn-Omni 2B by EdgeInstant. It hears your speech directly, judges every 160 ms whether you have finished or are talking over it, answers in its own voice while it writes, looks at your camera when it answers and hands lookups to your language model. Its weights are for non-commercial use only. 1.0.12: ask for a sub-agent in a call on your iPhone or iPad and it starts on your Mac; ordinary chats and calls no longer act as if they were inside one of your projects. 1.0.11: your Apple Watch talks to JOSIE on your Mac by itself.
 
 ---
 
