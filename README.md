@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://goekdeniz-guelmez.github.io/JOSIE/"><b>Website</b></a> ·
   <a href="https://x.com/ActuallyIsaak/status/2111818137947852897">Watch a 6-minute call</a> ·
-  <a href="#twelve-ways-to-hold-a-conversation">Call engines</a> ·
+  <a href="#thirteen-ways-to-hold-a-conversation">Call engines</a> ·
   <a href="#faq">FAQ</a>
 </p>
 
@@ -28,7 +28,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Josie 1.0.14 is out**: Venus-Omni keeps seeing your camera as live video when you switch to it during a call. 1.0.13: a new call engine, EdgeIn-Omni 2B by EdgeInstant. It hears your speech directly, judges every 160 ms whether you have finished or are talking over it, answers in its own voice while it writes, looks at your camera when it answers and hands lookups to your language model. Its weights are for non-commercial use only. 1.0.12: ask for a sub-agent in a call on your iPhone or iPad and it starts on your Mac; ordinary chats and calls no longer act as if they were inside one of your projects. 1.0.11: your Apple Watch talks to JOSIE on your Mac by itself.
+> **Josie 1.0.16 is out**: a new call engine, LiquidLilly1 by mahiatlinux. It hears you and itself every 80 ms through LFM3-Audio, writes its reply word by word with tones and pauses, says a short “mm-hmm” while you talk, stops when you talk over it, and starts speaking through Caramel-2 after its first two words, about four times faster than real time on an M4 Pro. Its own weights come with no separate licence. 1.0.15: tool results stay in the conversation for pipeline calls and chats. 1.0.14: Venus-Omni keeps seeing your camera as live video when you switch to it during a call. 1.0.13: a new call engine, EdgeIn-Omni 2B by EdgeInstant. It hears your speech directly, judges every 160 ms whether you have finished or are talking over it, answers in its own voice while it writes, looks at your camera when it answers and hands lookups to your language model. Its weights are for non-commercial use only. 1.0.12: ask for a sub-agent in a call on your iPhone or iPad and it starts on your Mac; ordinary chats and calls no longer act as if they were inside one of your projects. 1.0.11: your Apple Watch talks to JOSIE on your Mac by itself.
 
 ---
 
@@ -68,7 +68,7 @@ Each app is off until you turn it on in Settings → Apple tools, macOS asks you
 | **Knows your voice** | Learns you from three short phrases and tells people apart. |
 | **Voices you choose** | Pick a preset, clone a voice from a short recording, or describe a new one in words. Fifteen speech engines, among them Qwen3-TTS, Kokoro, Gradium Phonon, Ming-3.0, ZONOS3-Mini with 27 voices and 44.1 kHz audio, and Reverb-TTS in seven European languages. |
 | **Choose how it hears** | Eleven speech recognition engines, among them Qwen3-ASR, NVIDIA Parakeet, Voxtral Realtime, Whisper, IBM Granite Speech, Cohere Transcribe 2.0 and Apple's on-device recognizer. All on your Mac. |
-| **Native call engines** | Eleven experimental speech-to-speech engines: LFM3, Nemotron VoiceChat, Moshi, Realtime Venus, caramel-1, Awaken, Haru, Sophon-Realtime, Trelis Duplex, AmphionLive and EdgeIn-Omni. Ten are full duplex and listen while they speak. Add your own Hugging Face fine-tune. |
+| **Native call engines** | Twelve experimental speech-to-speech engines: LFM3, Nemotron VoiceChat, Moshi, Realtime Venus, caramel-1, Awaken, Haru, Sophon-Realtime, Trelis Duplex, AmphionLive, EdgeIn-Omni and LiquidLilly. Eleven are full duplex and listen while they speak. Add your own Hugging Face fine-tune. |
 | **Private by design** | Hearing, voice recognition and speech run on your Mac. Your data stays on your Mac. No account. |
 | **Takes real action** | Adds reminders and events, finds places in Maps and drafts Messages (you tap Send). Each one is off until you turn it on. |
 | **Sees what you show it** | Turn on the camera and ask about what it sees. Needs an image-capable model. |
@@ -88,9 +88,9 @@ Each app is off until you turn it on in Settings → Apple tools, macOS asks you
 | **Its own chat prompt** | Write separate instructions for Chat and Voice. Muted in a call? Typed messages still get a text reply. |
 | **Acknowledgements** | Settings → Acknowledgements on Mac, iPhone and iPad lists the projects, model families and licences JOSIE builds on, with thanks to Neywa Labs and Lucas Newman. |
 
-## Twelve ways to hold a conversation
+## Thirteen ways to hold a conversation
 
-Josie is a native Mac app built with SwiftUI and MLX Swift. Pick a call engine per call: the cascaded pipeline chains specialist models you choose yourself, and the eleven native engines are single speech-to-speech models. Everything except the language model runs on your Mac's Apple Silicon.
+Josie is a native Mac app built with SwiftUI and MLX Swift. Pick a call engine per call: the cascaded pipeline chains specialist models you choose yourself, and the twelve native engines are single speech-to-speech models. Everything except the language model runs on your Mac's Apple Silicon.
 
 **The cascaded pipeline** (the default):
 
@@ -101,7 +101,7 @@ Josie is a native Mac app built with SwiftUI and MLX Swift. Pick a call engine p
 - **Speech:** Qwen3-TTS by default, with voice cloning and voice design, or one of fourteen others, including Kokoro, Gradium Phonon, ZONOS3-Mini and Reverb-TTS (chosen in Settings). Replies are spoken in chunks while they are still being written.
 - **Barge-in:** a second of your voice stops playback with a short fade, and the conversation keeps only the words you actually heard.
 
-**All twelve engines** (native engines are experimental; memory figures are approximate):
+**All thirteen engines** (native engines are experimental; memory figures are approximate):
 
 | Engine | Made by | Size | Core | Step | Remembers | Tools in JOSIE |
 |---|---|---|---|---|---|---|
@@ -117,8 +117,9 @@ Josie is a native Mac app built with SwiftUI and MLX Swift. Pick a call engine p
 | **Duplex** | Trelis | duplex-1 200M | Own 200M, two tracks | 80 ms | 3–5 min | Voice only |
 | **AmphionLive** | Amphion | 0.6B · 1.7B · 4B · 9B | Qwen3 / Qwen3.5 thinker + Qwen3-TTS talker | 80 ms | Whole call (about 50 min on 0.6B–4B) | Via your LLM |
 | **EdgeIn-Omni** | EdgeInstant | 2B | Qwen3.5-2B thinker + talker, camera (weights non-commercial) | 160 ms | 16,384 tokens | Via your LLM |
+| **LiquidLilly** | mahiatlinux | LiquidLilly1 2B | LFM3-Audio-2B thinker + Caramel-2 voice (no separate weights licence) | 80 ms | About 2.5 min, then 20 s at a time | Voice only |
 
-LFM3 answers your finished turn; the other nine native engines are full duplex. "Via your LLM" means the engine hands a request to the language model you selected, which runs your tools and returns the result to be spoken. The [website](https://goekdeniz-guelmez.github.io/JOSIE/#how) draws each engine's architecture, step by step. Sketches of the [Mac voice pipeline](docs/diagrams/02-mac-voice-pipeline.png), [tool routing](docs/diagrams/04-tools-architecture.png) and [iPhone-to-Mac calls](docs/diagrams/06-iphone-mac-live-sequence.png) are in `docs/diagrams`.
+LFM3 answers your finished turn; the other eleven native engines are full duplex. "Via your LLM" means the engine hands a request to the language model you selected, which runs your tools and returns the result to be spoken. The [website](https://goekdeniz-guelmez.github.io/JOSIE/#how) draws each engine's architecture, step by step. Sketches of the [Mac voice pipeline](docs/diagrams/02-mac-voice-pipeline.png), [tool routing](docs/diagrams/04-tools-architecture.png) and [iPhone-to-Mac calls](docs/diagrams/06-iphone-mac-live-sequence.png) are in `docs/diagrams`.
 
 When no call has run for a while (5 to 240 minutes, 15 by default), the speech models unload; the next call loads them again. After setup, everything works offline except the language model, which runs in Ollama on your Mac.
 
