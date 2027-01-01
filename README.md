@@ -27,9 +27,6 @@
   <a href="https://github.com/Goekdeniz-Guelmez/JOSIE/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Goekdeniz-Guelmez/JOSIE?style=flat&color=f59a82"></a>
 </p>
 
-> [!IMPORTANT]
-> **Josie 1.0.17 is out**: a new call engine, MiniCPM-o 4.5 by OpenBMB. It decides once a second whether to listen or speak, keeps listening while it talks and watches your camera, in English and Chinese. Its language model runs as a 4-, 6- or 8-bit copy made on your Mac. Realtime Venus sees your camera again and reacts faster. 1.0.16: a new call engine, LiquidLilly1 by mahiatlinux. It hears you and itself every 80 ms through LFM3-Audio, writes its reply word by word with tones and pauses, says a short “mm-hmm” while you talk, stops when you talk over it, and starts speaking through Caramel-2 after its first two words, about four times faster than real time on an M4 Pro. Its own weights come with no separate licence. 1.0.15: tool results stay in the conversation for pipeline calls and chats. 1.0.14: Venus-Omni keeps seeing your camera as live video when you switch to it during a call. 1.0.13: a new call engine, EdgeIn-Omni 2B by EdgeInstant. It hears your speech directly, judges every 160 ms whether you have finished or are talking over it, answers in its own voice while it writes, looks at your camera when it answers and hands lookups to your language model. Its weights are for non-commercial use only. 1.0.12: ask for a sub-agent in a call on your iPhone or iPad and it starts on your Mac; ordinary chats and calls no longer act as if they were inside one of your projects. 1.0.11: your Apple Watch talks to JOSIE on your Mac by itself.
-
 ---
 
 ## Talk or type
